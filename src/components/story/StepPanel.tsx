@@ -82,7 +82,12 @@ function Highlight({ h }: { h: StepHighlight }) {
           <p className="label-mono text-muted">{h.title}</p>
           <ul className="mt-2 space-y-1.5 text-[15px] leading-relaxed text-muted">
             {h.items.map((item) => (
-              <li key={item}>{item}</li>
+              <li
+                key={item}
+                className="relative pl-4 before:absolute before:top-[0.8em] before:left-0 before:h-px before:w-2 before:bg-muted"
+              >
+                {item}
+              </li>
             ))}
           </ul>
         </div>
