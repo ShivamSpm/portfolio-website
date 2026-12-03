@@ -274,49 +274,68 @@ export const stories: Story[] = [
     title: "The case of the missing errors",
     org: "Mindex",
     category: "Reliability / observability",
-    metric: { value: "10%", label: "of errors were vanishing" },
+    metric: { value: "10%", label: "of errors lost, caught in testing" },
     pitch:
-      "1 in 10 error messages never arrived. I led the production logging overhaul that fixed it.",
-    stack: ["C#", "AWS CloudWatch", "Datadog"],
+      "Centralized logging for a legacy .NET app was quietly losing 1 in 10 errors. I found why, proved a replacement, and got every error into CloudWatch and Datadog.",
+    stack: [
+      "C#",
+      ".NET Framework 4.8",
+      "Serilog",
+      "dependency injection",
+      "AWS CloudWatch",
+      "Datadog",
+      "EC2",
+    ],
     diagram: {
       kind: "loss",
-      before: { source: "C# application", sink: "Logs" },
+      before: { source: "log4net rolling files", sink: "CloudWatch" },
       after: {
-        stages: ["C# application", "Structured production logging", "AWS CloudWatch", "Datadog"],
+        stages: [
+          "Serilog",
+          "Rolling files, 10 MB × 5",
+          "CloudWatch + Datadog agents",
+          "CloudWatch + Datadog",
+        ],
       },
-      alt: "Before: error messages flow from the C# application toward the logs, and about 1 in 10 is lost on the way. After: C# application, structured production logging, AWS CloudWatch, Datadog, with nothing lost.",
+      alt: "Before: log4net's rolling log files feed CloudWatch, and about 1 in 10 errors is lost as the files roll over. After: Serilog writes rolling files, 10 MB each with 5 kept, which the CloudWatch and Datadog agents ship to CloudWatch and Datadog, with nothing lost.",
     },
     steps: [
       {
         id: "situation",
         heading: "Situation",
-        body: "A production C# application was losing about 10% of its error messages before anyone could see them.",
+        body: "A legacy .NET Framework 4.8 application ran on around 10 EC2 servers with no central place for its errors. When something broke, users saw a generic message on screen, and the team had nothing to go on. I owned adding centralized logging end to end: errors written to rolling log files on each server, shipped from there by the CloudWatch and Datadog agents.",
       },
       {
-        // Hidden on the site until this TODO is replaced; the story shows four steps until then.
         id: "challenge",
         heading: "Challenge",
-        body: "Nothing failed loudly. The lost errors never reached the logs, so there was no trace of them to search and no signal that anything was missing.",
-        needsReview: true,
-        reviewNote:
-          "Placeholder drafted from what's known (errors were silently lost). Replace with the real root cause and what made it hard.",
+        body: "The plan from preplanning was log4net. I built it, worked out file counts and sizes with the cloud team, and tested it by triggering errors from several app instances, then again with teammates on their own. About 1 in 10 errors never reached CloudWatch. log4net did rotate its files, but messages written as a file rolled over never made it out, and they were lost completely. AWS's documentation said that kind of rotation was supported; in practice, it wasn't.",
       },
       {
         id: "approach",
         heading: "What I did",
-        body: "I spearheaded the end-to-end implementation of production logging for the application in AWS CloudWatch and Datadog.",
+        body: "Instead of pushing on with log4net, I wrote down exactly what success meant and every edge case it had failed, then checked NLog and Serilog against that list. Serilog came out ahead, and this time I proved it with a small proof of concept before committing, about 4 hours to build and test the basics. I wired it in through dependency injection so any part of the legacy app could log without setting it up again, and gave the cloud team file-size and retention options with their trade-offs. Throughout, I kept the team updated on the change of plan and the new timeline.",
       },
       {
         id: "result",
         heading: "Result",
-        body: "The issue that was silently dropping 10% of error messages was resolved, so failures became visible and debuggable.",
-        highlights: [{ type: "transition", from: "10% lost", to: "resolved" }],
+        body: "I re-ran the same tests and more: every error reached both CloudWatch and Datadog. The team could investigate errors from one place instead of a generic on-screen message, and it paid off: a configuration error developers hit when loading the app locally surfaced right away through the detailed error messages.",
+        highlights: [
+          { type: "transition", from: "1 in 10 lost", to: "none lost" },
+          {
+            type: "list",
+            title: "Settled with the cloud team",
+            items: [
+              "10 MB per file, 5 files kept per server",
+              "Sized from total users, expected errors and the size of each error",
+              "One set of files, read by both the CloudWatch and Datadog agents",
+            ],
+          },
+        ],
       },
       {
         id: "learned",
         heading: "Learned",
-        body: "Observability is a feature. If you can't see a failure, you can't fix it.",
-        needsReview: true,
+        body: "When behaviour is critical, don't trust the documentation alone: a small proof of concept is cheaper than a full build in the wrong direction. Settle operational requirements like volume, file size and retention before finalizing, and bring options with trade-offs, not a single answer.",
       },
     ],
   },
