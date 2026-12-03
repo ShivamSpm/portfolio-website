@@ -14,7 +14,7 @@ export const skillGroups: SkillGroup[] = [
         name: "TypeScript",
         usedIn: ["ai-agents", "vacate", "hollow-manor", "appeal-agent", "incident-investigator"],
       },
-      { name: "JavaScript", usedIn: ["faster-api"] },
+      { name: "JavaScript" },
       { name: "C#", usedIn: ["faster-api", "missing-errors"] },
       { name: "SQL", usedIn: ["faster-api"] },
     ],

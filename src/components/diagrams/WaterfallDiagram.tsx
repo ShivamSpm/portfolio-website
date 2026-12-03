@@ -2,65 +2,57 @@
 
 import * as m from "motion/react-m";
 import { storyUi } from "@/content/home";
-import type { StepId, WaterfallDiagramSpec } from "@/content/types";
+import type { StepId, WaterfallDiagramSpec, WaterfallStage } from "@/content/types";
 import { ease, instant } from "@/lib/motion";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
-// Illustrative durations (the caption says so). The slowest "after" call is 20% of
-// the whole "before" chain, matching the real 80% drop.
-const BEFORE = [150, 130, 170];
-const AFTER_SHARE = 0.2;
+// Illustrative split of each stage between its three calls (the caption says so).
+// Stage lengths come from the content's `span`, which follows the real numbers.
+const WEIGHTS = [150, 130, 170];
 
 const ROW = 26;
-const GAP = 12;
+const ROW_GAP = 12;
+const BARS_H = WEIGHTS.length * ROW + (WEIGHTS.length - 1) * ROW_GAP;
+const FIRST_TOP = 56;
+const STAGE_GAP = 56;
 
-type Layout = { w: number; h: number; labelX: number; x0: number; xMax: number };
+type Layout = { w: number; labelX: number; x0: number; xMax: number };
 const LAYOUTS: Record<"wide" | "narrow", Layout> = {
-  wide: { w: 640, h: 380, labelX: 20, x0: 112, xMax: 612 },
-  narrow: { w: 340, h: 380, labelX: 8, x0: 74, xMax: 330 },
+  wide: { w: 640, labelX: 20, x0: 112, xMax: 612 },
+  narrow: { w: 340, labelX: 8, x0: 74, xMax: 330 },
 };
-const BEFORE_TOP = 64;
-const AFTER_TOP = 232;
 
 const ORDER: StepId[] = ["situation", "challenge", "approach", "result", "learned"];
 
-/** Which parts are on screen at each step. Driven by step id so hidden steps can't shift it. */
-function stateFor(stepId: StepId) {
+/**
+ * What each stage shows at each step. Situation: the original chain. Challenge: its
+ * total. What I did: the improved stages arrive. Result: the final total, earlier
+ * stages dimmed. Learned: everything side by side. Keyed by step id, not index.
+ */
+function stageState(stepId: StepId, i: number, last: number) {
   const at = ORDER.indexOf(stepId);
   return {
-    beforeBracket: at >= 1,
-    beforeDim: at === 2 || at === 3,
-    after: at >= 2,
-    afterBracket: at >= 3,
+    shown: i === 0 || at >= 2,
+    dim: (at === 2 && i === 0) || (at === 3 && i < last),
+    bracket: (i === 0 && at >= 1) || (i === last && at >= 3),
+    // When the improved stages arrive, they arrive one after the other.
+    enterDelay: i === 0 ? 0.2 : 0.2 + (i - 1) * 1.1,
   };
 }
 
-function Bracket({
-  x1,
-  x2,
-  y,
-  show,
-  className,
-  reduced,
-}: {
-  x1: number;
-  x2: number;
-  y: number;
-  show: boolean;
-  className: string;
-  reduced: boolean;
-}) {
-  return (
-    <m.path
-      d={`M${x1} ${y + 6}V${y}H${x2}V${y + 6}`}
-      fill="none"
-      strokeWidth={1.5}
-      className={className}
-      initial={{ pathLength: 0, opacity: 0 }}
-      animate={{ pathLength: show ? 1 : 0, opacity: show ? 1 : 0 }}
-      transition={reduced ? instant : { duration: 0.6, ease }}
-    />
-  );
+/** Bar geometry for one stage: sequential bars chain end to end, parallel bars share x0. */
+function bars(stage: WaterfallStage, layout: Layout) {
+  const full = layout.xMax - layout.x0;
+  const width = stage.span * full;
+  const sum = WEIGHTS.reduce((a, b) => a + b, 0);
+  const max = Math.max(...WEIGHTS);
+  let x = layout.x0;
+  return WEIGHTS.map((wt) => {
+    const w = stage.parallel ? (wt / max) * width : (wt / sum) * width;
+    const bar = { x: stage.parallel ? layout.x0 : x, w };
+    if (!stage.parallel) x += w;
+    return bar;
+  });
 }
 
 function Chart({
@@ -75,111 +67,107 @@ function Chart({
   className: string;
 }) {
   const reduced = useReducedMotion();
-  const s = stateFor(stepId);
-  const { w, h, labelX, x0, xMax } = layout;
-  const total = BEFORE.reduce((a, b) => a + b, 0);
-  const scale = (xMax - x0) / total;
-  const afterFactor = (AFTER_SHARE * total) / Math.max(...BEFORE);
-  const starts = BEFORE.map((_, i) => BEFORE.slice(0, i).reduce((a, b) => a + b, 0));
-  const rowY = (top: number, i: number) => top + i * (ROW + GAP);
-  const textProps = {
-    className: "fill-muted font-mono",
-    fontSize: 12,
-    dominantBaseline: "middle" as const,
-  };
-  const sectionLabel = { className: "fill-ink font-mono", fontSize: 12, letterSpacing: "0.04em" };
-  const barStyle = { originX: 0, transformBox: "fill-box" } as const;
+  const { w, labelX, x0, xMax } = layout;
+  const last = spec.stages.length - 1;
+  const top = (i: number) => FIRST_TOP + i * (BARS_H + STAGE_GAP);
+  const h = top(last) + BARS_H + 40;
+  const rowY = (i: number, r: number) => top(i) + r * (ROW + ROW_GAP);
+  const small = { fontSize: 12, dominantBaseline: "middle" as const };
+  const t = (d: number) => (reduced ? instant : { duration: 0.35, delay: d });
 
   return (
     <svg
       viewBox={`0 0 ${w} ${h}`}
       role="img"
       aria-label={`${spec.alt} ${storyUi.diagramStepLabel}: ${storyUi.stepLabels[stepId]}.`}
-      className={`h-full w-full ${className}`}
+      className={`h-auto w-full ${className}`}
     >
-      {/* Before: three calls, one after another. */}
-      <text x={labelX} y={BEFORE_TOP - 24} {...sectionLabel}>
-        {spec.before.label.toUpperCase()}
-      </text>
-      <Bracket
-        x1={x0}
-        x2={x0 + total * scale}
-        y={BEFORE_TOP - 14}
-        show={s.beforeBracket}
-        className="stroke-muted"
-        reduced={reduced}
-      />
-      <m.g
-        animate={{ opacity: s.beforeDim ? 0.35 : 1 }}
-        transition={reduced ? instant : { duration: 0.4 }}
-      >
-        {spec.before.bars.map((bar, i) => (
-          <g key={bar}>
-            <text x={labelX} y={rowY(BEFORE_TOP, i) + ROW / 2} {...textProps}>
-              {bar}
-            </text>
-            <m.rect
-              x={x0 + starts[i] * scale}
-              y={rowY(BEFORE_TOP, i)}
-              width={BEFORE[i] * scale}
-              height={ROW}
-              rx={4}
-              className="fill-muted"
-              style={barStyle}
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              // Staircase: each bar starts when the previous one ends.
-              transition={
-                reduced ? instant : { duration: 0.45, ease: "linear", delay: 0.2 + i * 0.45 }
-              }
-            />
-          </g>
-        ))}
-      </m.g>
-
-      {/* After: the same calls in parallel, from t = 0. */}
-      <m.text
-        x={labelX}
-        y={AFTER_TOP - 24}
-        {...sectionLabel}
-        animate={{ opacity: s.after ? 1 : 0 }}
-        transition={reduced ? instant : { duration: 0.3 }}
-      >
-        {spec.after.label.toUpperCase()}
-      </m.text>
-      <Bracket
-        x1={x0}
-        x2={x0 + Math.max(...BEFORE) * afterFactor * scale}
-        y={AFTER_TOP - 14}
-        show={s.afterBracket}
-        className="stroke-accent"
-        reduced={reduced}
-      />
-      {spec.after.bars.map((bar, i) => (
-        <g key={bar}>
-          <m.text
-            x={labelX}
-            y={rowY(AFTER_TOP, i) + ROW / 2}
-            {...textProps}
-            animate={{ opacity: s.after ? 1 : 0 }}
-            transition={reduced ? instant : { duration: 0.3 }}
+      {spec.stages.map((stage, i) => {
+        const s = stageState(stepId, i, last);
+        const geo = bars(stage, layout);
+        const end = Math.max(...geo.map((b) => b.x + b.w));
+        const y = top(i);
+        const final = i === last;
+        const barClass = final ? "fill-accent" : i === 0 ? "fill-muted" : "fill-faint";
+        const each = stage.parallel ? 0.6 : i === 0 ? 0.45 : 0.3;
+        return (
+          <m.g
+            key={stage.label}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: s.shown ? (s.dim ? 0.35 : 1) : 0 }}
+            transition={t(s.shown && !s.dim ? s.enterDelay - 0.2 : 0)}
           >
-            {bar}
-          </m.text>
-          <m.rect
-            x={x0}
-            y={rowY(AFTER_TOP, i)}
-            width={BEFORE[i] * afterFactor * scale}
-            height={ROW}
-            rx={4}
-            className="fill-accent"
-            style={barStyle}
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: s.after ? 1 : 0 }}
-            transition={reduced ? instant : { duration: 0.6, ease, delay: s.after ? 0.15 : 0 }}
-          />
-        </g>
-      ))}
+            <text
+              x={labelX}
+              y={y - 24}
+              letterSpacing="0.04em"
+              className="fill-ink font-mono"
+              {...small}
+            >
+              {stage.label.toUpperCase()}
+            </text>
+
+            {stage.bars.map((name, r) => (
+              <g key={`${name}-${r}`}>
+                <text
+                  x={labelX}
+                  y={rowY(i, r) + ROW / 2}
+                  className="fill-muted font-mono"
+                  {...small}
+                >
+                  {name}
+                </text>
+                <m.rect
+                  x={geo[r].x}
+                  y={rowY(i, r)}
+                  width={geo[r].w}
+                  height={ROW}
+                  rx={4}
+                  className={barClass}
+                  style={{ originX: 0, transformBox: "fill-box" }}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: s.shown ? 1 : 0 }}
+                  transition={
+                    reduced
+                      ? instant
+                      : {
+                          duration: each,
+                          ease: stage.parallel ? ease : "linear",
+                          // Sequential calls start when the previous one ends.
+                          delay: s.enterDelay + (stage.parallel ? 0 : r * each),
+                        }
+                  }
+                />
+              </g>
+            ))}
+
+            {stage.total && (
+              <m.g
+                initial={{ opacity: 0 }}
+                animate={{ opacity: s.bracket ? 1 : 0 }}
+                transition={reduced ? instant : { duration: 0.5, ease, delay: 0.15 }}
+              >
+                <path
+                  d={`M${x0} ${y - 6}V${y - 12}H${end}V${y - 6}`}
+                  fill="none"
+                  strokeWidth={1.5}
+                  className={final ? "stroke-accent" : "stroke-muted"}
+                />
+                {/* Totals sit right-aligned on each stage's label row, like a column. */}
+                <text
+                  x={xMax}
+                  y={y - 24}
+                  textAnchor="end"
+                  className={`font-mono font-medium ${final ? "fill-accent" : "fill-ink"}`}
+                  {...small}
+                >
+                  {stage.total}
+                </text>
+              </m.g>
+            )}
+          </m.g>
+        );
+      })}
 
       {/* Time axis. */}
       <path d={`M${x0} ${h - 18}H${xMax}`} className="stroke-line" strokeWidth={1.5} fill="none" />
@@ -193,15 +181,13 @@ function Chart({
   );
 }
 
-// Before/after request timeline for the faster-api story. Two layouts, one per
-// breakpoint, so the labels stay legible on phones; CSS shows exactly one.
+// Request timeline for the faster-api story: the original chain, then each fix.
+// Two layouts, one per breakpoint, so the labels stay legible on phones.
 export function WaterfallDiagram({ spec, stepId }: { spec: WaterfallDiagramSpec; stepId: StepId }) {
   return (
-    <div className="flex h-full flex-col p-4 md:p-6">
-      <div className="min-h-0 flex-1">
-        <Chart spec={spec} stepId={stepId} layout={LAYOUTS.narrow} className="md:hidden" />
-        <Chart spec={spec} stepId={stepId} layout={LAYOUTS.wide} className="hidden md:block" />
-      </div>
+    <div className="flex h-full flex-col justify-center p-4 md:p-6">
+      <Chart spec={spec} stepId={stepId} layout={LAYOUTS.narrow} className="md:hidden" />
+      <Chart spec={spec} stepId={stepId} layout={LAYOUTS.wide} className="hidden md:block" />
       <p className="mt-3 font-mono text-[12px] leading-5 text-muted">{spec.caption}</p>
     </div>
   );

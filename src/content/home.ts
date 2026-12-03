@@ -37,7 +37,7 @@ export const hero = {
 } as const;
 
 export const impact: { value: string; caption: string; story: StorySlug }[] = [
-  { value: "−80%", caption: "API response time", story: "faster-api" },
+  { value: "−85%", caption: "API response time: 22 minutes to 3", story: "faster-api" },
   { value: "−60%", caption: "manual effort with AI agents", story: "ai-agents" },
   {
     value: "10%",
