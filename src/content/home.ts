@@ -41,7 +41,7 @@ export const impact: { value: string; caption: string; story: StorySlug }[] = [
   { value: "−60%", caption: "manual effort with AI agents", story: "ai-agents" },
   {
     value: "10%",
-    caption: "of error messages were silently lost. Found and fixed.",
+    caption: "of error messages were silently lost in testing. Caught and fixed.",
     story: "missing-errors",
   },
   {
