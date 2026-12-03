@@ -87,10 +87,20 @@ export interface DiagramState {
 
 // ---------- Custom diagrams (driven by the step index) ----------
 
+export interface WaterfallStage {
+  label: string;
+  bars: string[];
+  /** Bars start together instead of one after another. */
+  parallel?: boolean;
+  /** Length of the whole stage relative to the first stage (1). */
+  span: number;
+  /** Real total time, shown on the stage's bracket. */
+  total?: string;
+}
+
 export interface WaterfallDiagramSpec {
   kind: "waterfall";
-  before: { label: string; bars: string[] };
-  after: { label: string; bars: string[] };
+  stages: WaterfallStage[];
   caption: string;
   /** Screen-reader summary of the whole diagram; the step text carries the rest. */
   alt: string;
