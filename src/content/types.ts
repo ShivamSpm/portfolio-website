@@ -13,6 +13,7 @@ export interface Reviewable {
 }
 
 export const storySlugs = [
+  "integrations",
   "ai-agents",
   "faster-api",
   "missing-errors",

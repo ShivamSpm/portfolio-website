@@ -15,7 +15,7 @@ export const skillGroups: SkillGroup[] = [
         usedIn: ["ai-agents", "vacate", "hollow-manor", "appeal-agent", "incident-investigator"],
       },
       { name: "JavaScript" },
-      { name: "C#", usedIn: ["faster-api", "missing-errors"] },
+      { name: "C#", usedIn: ["integrations", "faster-api", "missing-errors"] },
       { name: "SQL", usedIn: ["faster-api"] },
     ],
   },
@@ -24,7 +24,7 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: "React", usedIn: ["vacate", "hollow-manor", "incident-investigator"] },
       { name: "Next.js", usedIn: ["vacate", "appeal-agent"] },
-      { name: "Angular" },
+      { name: "Angular", usedIn: ["integrations"] },
       { name: "Tailwind CSS", usedIn: ["vacate", "hollow-manor"] },
     ],
   },
@@ -60,8 +60,8 @@ export const skillGroups: SkillGroup[] = [
     title: "Cloud and infra",
     skills: [
       {
-        name: "AWS (Lambda, SNS, SQS, DynamoDB, CloudWatch, Cognito, CloudFormation)",
-        usedIn: ["missing-errors"],
+        name: "AWS (Lambda, EventBridge, SNS, SQS, DynamoDB, CloudWatch, Cognito, CloudFormation)",
+        usedIn: ["integrations", "missing-errors"],
       },
       { name: "Docker", usedIn: ["incident-investigator"] },
       { name: "Vercel", usedIn: ["vacate"] },
@@ -72,7 +72,7 @@ export const skillGroups: SkillGroup[] = [
   {
     title: "Practices",
     skills: [
-      { name: "event-driven microservices" },
+      { name: "event-driven microservices", usedIn: ["integrations"] },
       { name: "performance optimization", usedIn: ["faster-api"] },
       { name: "observability", usedIn: ["missing-errors"] },
       { name: "code review", usedIn: ["ai-agents", "hackathon-3rd-place"] },
