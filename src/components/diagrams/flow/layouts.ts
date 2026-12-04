@@ -21,6 +21,39 @@ export type FlowLayout = {
 export type FlowLayouts = { wide: FlowLayout; narrow: FlowLayout };
 
 export const flowLayouts: Partial<Record<StorySlug, FlowLayouts>> = {
+  // The Lambda chain runs left to right inside its EventBridge band; config and the
+  // console sit underneath, feeding the band from below.
+  integrations: {
+    wide: {
+      w: 680,
+      h: 330,
+      nodes: {
+        hr: { x: 70, y: 95, w: 110 },
+        trigger: { x: 200, y: 95, w: 110 },
+        fetch: { x: 330, y: 95, w: 110 },
+        transform: { x: 470, y: 95, w: 130 },
+        sync: { x: 605, y: 95, w: 110 },
+        payroll: { x: 605, y: 285, w: 120 },
+        config: { x: 330, y: 270, w: 150 },
+        console: { x: 140, y: 270, w: 150 },
+      },
+    },
+    narrow: {
+      w: 340,
+      h: 640,
+      nodes: {
+        hr: { x: 170, y: 40, w: 200 },
+        trigger: { x: 170, y: 140, w: 240 },
+        fetch: { x: 170, y: 225, w: 240 },
+        transform: { x: 170, y: 320, w: 240 },
+        sync: { x: 170, y: 415, w: 240 },
+        payroll: { x: 100, y: 530, w: 160 },
+        config: { x: 265, y: 530, w: 130 },
+        console: { x: 265, y: 610, w: 130 },
+      },
+    },
+  },
+
   // The manual path runs along the top; the agents zigzag below it inside the
   // "Tracing + evals" band.
   "ai-agents": {
