@@ -20,7 +20,12 @@ export function FullStory({ story, headingAs: Heading }: { story: Story; heading
                 {step.lead}
               </Heading>
             )}
-            <p className="mt-3 max-w-[68ch] text-[17px] leading-relaxed text-muted">{step.body}</p>
+            {/* Short steps use their whole sentence as the lead; don't print it twice. */}
+            {step.body !== step.lead && (
+              <p className="mt-3 max-w-[68ch] text-[17px] leading-relaxed text-muted">
+                {step.body}
+              </p>
+            )}
             {lists.map(
               (h) =>
                 h.type === "list" && (

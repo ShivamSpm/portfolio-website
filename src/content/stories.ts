@@ -316,6 +316,12 @@ export const stories: Story[] = [
       {
         id: "situation",
         heading: "Situation",
+        lead: "Engineering preplanning and implementation meant a lot of repetitive manual work.",
+        points: [
+          "Turning requirements into Azure DevOps plans and tasks",
+          "Making routine code changes",
+          "Reviewing them",
+        ],
         body: "Engineering preplanning and implementation meant a lot of repetitive manual work: turning requirements into Azure DevOps plans and tasks, making routine code changes, and reviewing them.",
         needsReview: true,
         diagramState: {
@@ -326,6 +332,8 @@ export const stories: Story[] = [
       {
         id: "challenge",
         heading: "Challenge",
+        lead: "Agents that write plans and code are only useful if the team can trust them.",
+        points: ["Seeing what an agent did", "Measuring whether it's getting better"],
         body: "Agents that write plans and code are only useful if the team can trust them. That means seeing what an agent did and measuring whether it's getting better.",
         needsReview: true,
         diagramState: {
@@ -337,6 +345,12 @@ export const stories: Story[] = [
       {
         id: "approach",
         heading: "What I did",
+        lead: "I built AI agents that plan and implement, with tracing and evals on every run.",
+        points: [
+          "Agents create Azure DevOps plans and apply code changes",
+          "GitHub Copilot + MCP workflows for multi-agent code review",
+          "Automatic task creation",
+        ],
         body: "I built AI agents for engineering preplanning and implementation that create Azure DevOps plans and apply code changes, and added tracing and evals to every run. Then I built GitHub Copilot + MCP workflows for multi-agent code review and automatic task creation.",
         diagramState: {
           show: [
@@ -362,6 +376,7 @@ export const stories: Story[] = [
       {
         id: "result",
         heading: "Result",
+        lead: "Manual effort on preplanning and implementation dropped by 60%.",
         body: "Manual effort on preplanning and implementation dropped by 60%. The Copilot + MCP workflows cut manual effort by another 40% in their area.",
         highlights: [
           {
@@ -395,6 +410,7 @@ export const stories: Story[] = [
       {
         id: "learned",
         heading: "Learned",
+        lead: "Tracing and evals are what turn an agent demo into a tool a team actually relies on.",
         body: "Tracing and evals are what turn an agent demo into a tool a team actually relies on.",
         needsReview: true,
         diagramState: {
@@ -467,21 +483,45 @@ export const stories: Story[] = [
       {
         id: "situation",
         heading: "Situation",
+        lead: "Our users endpoint took about 22 minutes per call in production, and got slower as data grew.",
+        points: [
+          "Screens for internal users and stakeholders crawled",
+          "Even a request from Postman meant a long wait",
+          "A fix could speed up other endpoints with the same pattern",
+        ],
         body: "Our users endpoint fed screens that internal users and stakeholders relied on, and it slowed down as the data grew. In production, a single call took about 22 minutes: screens crawled, and even a request from Postman meant a long wait. Fixing it would also show how to speed up other endpoints with the same pattern.",
       },
       {
         id: "challenge",
         heading: "Challenge",
+        lead: "The endpoint asked the database for far more than it used.",
+        points: [
+          "3 Entity Framework queries, 7–8 Includes, ~40,000 users",
+          "Most of the joined data never reached the response",
+          "The 3 queries ran one after another",
+        ],
         body: "I traced the whole request and timed each step with Stopwatch. The endpoint ran three large Entity Framework LINQ queries built on seven or eight Include statements, joining table after table for around 40,000 users, each with many fields. Most of that related data never reached the response, yet the database had to fetch it and Entity Framework had to turn it into objects. On top of that, the three queries ran one after another.",
       },
       {
         id: "approach",
         heading: "What I did",
+        lead: "I skipped the quick fixes and changed what the endpoint fetched, then how long it waited.",
+        points: [
+          "Stored procedures return only the needed columns, as flat results",
+          "The three independent calls now run in parallel",
+          "Walked the PO, senior devs and my manager through the trade-offs",
+        ],
         body: "The quick fixes were tempting: trim the Includes, add AsNoTracking(), run the existing queries in parallel. They were cheaper, but none of them stopped the over-fetching. I replaced the queries with stored procedures that return only the columns the endpoint needs, as flat result sets, and mapped them to the response in C#. Then I ran the three independent calls in parallel. Because it was a significant change to an existing endpoint, I first walked the product owner, senior developers and my manager through the options and trade-offs.",
       },
       {
         id: "result",
         heading: "Result",
+        lead: "About 20 hours of work took the call from 22 minutes to 3.",
+        points: [
+          "Stored procedures did most of it; parallel calls added the rest",
+          "Tested field by field against the old version, with QA",
+          "Shipped with no production issues",
+        ],
         body: "About 20 hours of work took the call from 22 minutes to 3, roughly 85% faster. Stored procedures did most of it, about 70 points; running the calls in parallel added about 15 more. With QA, I tested the new version field by field against the old one, and it shipped with no production issues. I logged the same fix for similar endpoints as tech debt.",
         highlights: [
           { type: "transition", from: "22 min", to: "3 min" },
@@ -502,6 +542,11 @@ export const stories: Story[] = [
       {
         id: "learned",
         heading: "Learned",
+        lead: "Measure before you optimize, and weigh a quick fix against what it costs to maintain.",
+        points: [
+          "Each Include adds joins and data, whether it's used or not",
+          "Stored procedures fixed what was fetched; parallel calls fixed the wait",
+        ],
         body: "Each Include adds joins and data, whether the endpoint uses it or not. Measure before you optimize: stored procedures fixed what the endpoint fetched, and parallel calls fixed how long it waited. And weigh a quick fix against what the code will cost to maintain.",
       },
     ],
@@ -544,21 +589,44 @@ export const stories: Story[] = [
       {
         id: "situation",
         heading: "Situation",
+        lead: "A legacy .NET app on around 10 servers had no central place for its errors.",
+        points: [
+          "Users saw only a generic message on screen",
+          "I owned centralized logging end to end",
+          "Rolling log files, shipped by the CloudWatch and Datadog agents",
+        ],
         body: "A legacy .NET Framework 4.8 application ran on around 10 EC2 servers with no central place for its errors. When something broke, users saw a generic message on screen, and the team had nothing to go on. I owned adding centralized logging end to end: errors written to rolling log files on each server, shipped from there by the CloudWatch and Datadog agents.",
       },
       {
         id: "challenge",
         heading: "Challenge",
+        lead: "In testing, about 1 in 10 errors never reached CloudWatch.",
+        points: [
+          "log4net rotated its files, but messages written during a rollover were lost",
+          "AWS's docs said that rotation was supported; in practice it wasn't",
+          "Found by triggering errors from many app instances, with teammates too",
+        ],
         body: "The plan from preplanning was log4net. I built it, worked out file counts and sizes with the cloud team, and tested it by triggering errors from several app instances, then again with teammates on their own. About 1 in 10 errors never reached CloudWatch. log4net did rotate its files, but messages written as a file rolled over never made it out, and they were lost completely. AWS's documentation said that kind of rotation was supported; in practice, it wasn't.",
       },
       {
         id: "approach",
         heading: "What I did",
+        lead: "I defined success first, then proved the replacement before committing to it.",
+        points: [
+          "Checked NLog and Serilog against every edge case log4net failed",
+          "A Serilog proof of concept, built and tested in about 4 hours",
+          "Wired in via dependency injection; sizing options for the cloud team",
+        ],
         body: "Instead of pushing on with log4net, I wrote down exactly what success meant and every edge case it had failed, then checked NLog and Serilog against that list. Serilog came out ahead, and this time I proved it with a small proof of concept before committing, about 4 hours to build and test the basics. I wired it in through dependency injection so any part of the legacy app could log without setting it up again, and gave the cloud team file-size and retention options with their trade-offs. Throughout, I kept the team updated on the change of plan and the new timeline.",
       },
       {
         id: "result",
         heading: "Result",
+        lead: "Every error reached both CloudWatch and Datadog.",
+        points: [
+          "Errors investigated from one place, not a generic message",
+          "It surfaced a configuration error developers hit locally",
+        ],
         body: "I re-ran the same tests and more: every error reached both CloudWatch and Datadog. The team could investigate errors from one place instead of a generic on-screen message, and it paid off: a configuration error developers hit when loading the app locally surfaced right away through the detailed error messages.",
         highlights: [
           { type: "transition", from: "1 in 10 lost", to: "none lost" },
@@ -576,6 +644,11 @@ export const stories: Story[] = [
       {
         id: "learned",
         heading: "Learned",
+        lead: "When behaviour is critical, prove it with a small proof of concept, not the docs.",
+        points: [
+          "Settle volume, file size and retention before finalizing",
+          "Bring options with trade-offs, not a single answer",
+        ],
         body: "When behaviour is critical, don't trust the documentation alone: a small proof of concept is cheaper than a full build in the wrong direction. Settle operational requirements like volume, file size and retention before finalizing, and bring options with trade-offs, not a single answer.",
       },
     ],
@@ -633,27 +706,48 @@ export const stories: Story[] = [
       {
         id: "situation",
         heading: "Situation",
+        lead: "At the AI-Native Talent Hunt during SF Tech Week, every challenge was a real company's problem.",
+        points: ["Hosted by Emergences Labs × TinyFish"],
         body: "At the AI-Native Talent Hunt Hackathon during SF Tech Week, hosted by Emergences Labs × TinyFish, every challenge was a real problem from a real company.",
       },
       {
         id: "challenge",
         heading: "Challenge",
+        lead: "I took on two challenges, from OpenArt and Dify.",
+        points: [
+          "OpenArt: pick the right project memories within a token budget, despite revisions and conflicts",
+          "Dify: evaluate a RAG assistant's answers against the product guide",
+          "Build a reproducible harness and make a release recommendation",
+        ],
         body: "I took on two. For OpenArt: a context picker for their video creation assistant that selects the relevant project memories within a token budget, while handling dependencies, revisions, and conflicting information. For Dify: evaluate a RAG support assistant's prerecorded responses against the product guide, build a harness that reproduces the results, and make a release recommendation.",
       },
       {
         id: "approach",
         heading: "What I did",
+        lead: "I worked spec-first with Codex and reviewed the important code myself.",
+        points: [
+          "Specs and input data first, then a plan, back to acceptance criteria",
+          "My review caught a type-checking warning in the Dify evals",
+          "Claude as a second reviewer",
+        ],
         body: "I worked spec-first with Codex: gave it the specifications and input data, worked through a plan, and went back to the acceptance criteria whenever something was missing. I reviewed important code myself, which is how I caught a type-checking warning in the Dify evaluation code. We fixed it and confirmed the tests still passed. Then I used Claude as a second reviewer.",
       },
       {
         id: "result",
         heading: "Result",
+        lead: "3rd place.",
         body: "3rd place.",
         highlights: [{ type: "photos", fallback: "3rd" }],
       },
       {
         id: "learned",
         heading: "Learned",
+        lead: "Ask questions before writing code.",
+        points: [
+          "Ask the agent to challenge your understanding",
+          "Review important code yourself",
+          "Use a second model as a code-review step",
+        ],
         body: "Ask questions before writing code. Keep the conversation open and ask the agent to challenge your understanding. Review important code yourself. Use a second model as a code-review step.",
       },
     ],
@@ -731,12 +825,19 @@ export const stories: Story[] = [
       {
         id: "situation",
         heading: "Situation",
+        lead: "Moving out means reading a lease, chasing a landlord, booking cleaners and movers, and selling everything, all before a hard deadline.",
         body: "Moving out means reading a lease, chasing a landlord, booking cleaners and movers, and selling everything you own, all before a hard deadline.",
         diagramState: { show: ["lease", "photos", "messages"] },
       },
       {
         id: "challenge",
         heading: "Challenge",
+        lead: "An agent that sends messages and makes deals for you has to be safe.",
+        points: [
+          "No deals below your minimum",
+          "No duplicate sends",
+          "No acting on injected instructions",
+        ],
         body: "An agent that sends messages and makes deals on your behalf has to be safe: no deals below your minimum, no duplicate sends, no acting on injected instructions.",
         diagramState: {
           show: [
@@ -758,6 +859,12 @@ export const stories: Story[] = [
       {
         id: "approach",
         heading: "What I did",
+        lead: "Our team of three built Vacate; I proposed it, drove product decisions and built Telegram selling.",
+        points: [
+          "Lease → dated checklist; photo → draft listing",
+          "Every outbound action is a review card, approved against a hash of its content",
+          "Policy checks run in code, not in the prompt",
+        ],
         body: "Our team of three built Vacate: the lease becomes a dated checklist with page references, a photo becomes a draft listing, and the agent negotiates with buyers in parallel. Every outbound action becomes a review card whose approval is tied to a hash of the exact content. Policy checks run in code, not in the prompt. My part: I proposed the idea, drove the product decisions, and built selling on Telegram with the agent's buyer negotiation, then explored extending it to Facebook Marketplace.",
         needsReview: true,
         reviewNote: "Rewritten to credit the team of three and add your part.",
@@ -788,6 +895,8 @@ export const stories: Story[] = [
       {
         id: "result",
         heading: "Result",
+        lead: "Live: accounts, lease-to-checklist, photo-to-listing, and Telegram selling with negotiation.",
+        points: ["The same tools are exposed over MCP and A2A for other agents"],
         body: "Live: accounts, lease-to-checklist, photo-to-listing, and Telegram selling with agent negotiation. The same tools are exposed over MCP and A2A so other agents can act for the renter.",
         highlights: [
           {
@@ -839,6 +948,7 @@ export const stories: Story[] = [
       {
         id: "learned",
         heading: "Learned",
+        lead: "Let the model propose and the code decide. Guardrails belong in code you can test.",
         body: "Let the model propose and the code decide. Guardrails belong in code you can test.",
         needsReview: true,
         diagramState: {
@@ -931,12 +1041,15 @@ export const stories: Story[] = [
       {
         id: "situation",
         heading: "Situation",
+        lead: "Can AI agents from different vendors cooperate when none of them has the full picture?",
         body: "Can AI agents from different vendors cooperate when none of them has the full picture?",
         diagramState: { show: ["medium", "electrician", "locksmith"] },
       },
       {
         id: "challenge",
         heading: "Challenge",
+        lead: "Each agent knows things the others don't, and the game state must stay correct.",
+        points: ["Even when agents misfire", "Even when the server crashes mid-run"],
         body: "Each agent knows things the others don't. The game state must stay correct even if agents misfire or the server crashes mid-run.",
         diagramState: {
           show: [
@@ -954,6 +1067,12 @@ export const stories: Story[] = [
       {
         id: "approach",
         heading: "What I did",
+        lead: "I built the backend: a rules engine, a Durable Actor and an orchestrator.",
+        points: [
+          "A pure TypeScript rules engine validates every action",
+          "A Durable Actor owns game state and persists each action",
+          "The orchestrator turns agent messages into actions, queuing through outages",
+        ],
         body: "I built the backend: a pure TypeScript rules engine that validates every action, a Durable Actor that owns game state and persists each action, and an orchestrator that spawns the agents, turns their messages into actions, and queues actions through outages.",
         diagramState: {
           show: [
@@ -986,6 +1105,7 @@ export const stories: Story[] = [
       {
         id: "result",
         heading: "Result",
+        lead: "The game state held up through a clean run, a collapsed corridor and a killed server.",
         // The plan gives only the three cards; the body repeats them as the text alternative.
         body: "Clean run: escaped in 36s, 15 actions, 0 failed. Corridor collapsed mid-run: replanned via a secret passage, escaped in 90s, 21 actions, 0 failed. Server killed mid-run: resumed at the same state, no actions lost or duplicated.",
         highlights: [
@@ -1036,6 +1156,7 @@ export const stories: Story[] = [
       {
         id: "learned",
         heading: "Learned",
+        lead: "Agents propose, a deterministic engine decides. That's what makes multi-agent systems reliable and replayable.",
         body: "Agents propose, a deterministic engine decides. That's what makes multi-agent systems reliable and replayable.",
         needsReview: true,
         diagramState: {
@@ -1112,12 +1233,15 @@ export const stories: Story[] = [
       {
         id: "situation",
         heading: "Situation",
+        lead: "Appealing a denied health-insurance claim means decoding a denial letter, digging through a plan document, and hitting a deadline.",
         body: "Appealing a denied health-insurance claim means decoding a denial letter, digging through a plan document, and hitting a deadline.",
         diagramState: { show: ["letter", "plandoc"] },
       },
       {
         id: "challenge",
         heading: "Challenge",
+        lead: "Every claim in an appeal has to be correct and traceable to the plan.",
+        points: ["A confident but wrong draft is worse than none"],
         body: "Every claim in an appeal has to be correct and traceable to the plan. A confident but wrong draft is worse than none.",
         diagramState: {
           show: ["letter", "plandoc", "draft", "human"],
@@ -1127,6 +1251,12 @@ export const stories: Story[] = [
       {
         id: "approach",
         heading: "What I did",
+        lead: "I built an agent that drafts plan-cited appeals, and evals to measure it.",
+        points: [
+          "Explains the denial, finds the clause, lists missing evidence, computes the deadline",
+          "Never sends anything; a human reviews and edits",
+          "A 40-case eval suite",
+        ],
         body: "Built an agent that explains the denial, finds the governing clause, lists missing evidence, computes the deadline, and drafts a plan-cited appeal. It never sends anything; a human reviews and edits. Built a 40-case eval suite to measure it.",
         diagramState: {
           show: [
@@ -1164,6 +1294,7 @@ export const stories: Story[] = [
       {
         id: "result",
         heading: "Result",
+        lead: "Evals raised denial-classification accuracy from 72% to 93% and cut cost per case by 45%.",
         body: "Evals raised denial-classification accuracy from 72% to 93% and cut cost per case by 45%.",
         highlights: [
           {
@@ -1203,6 +1334,7 @@ export const stories: Story[] = [
       {
         id: "learned",
         heading: "Learned",
+        lead: "Evals first. You can't improve an agent you can't measure.",
         body: "Evals first. You can't improve an agent you can't measure.",
         needsReview: true,
         diagramState: {
@@ -1289,12 +1421,15 @@ export const stories: Story[] = [
       {
         id: "situation",
         heading: "Situation",
+        lead: "When a service fails, engineers jump between logs, metrics, and traces to find out why.",
         body: "When a service fails, engineers jump between logs, metrics, and traces to find out why.",
         diagramState: { show: ["otel"] },
       },
       {
         id: "challenge",
         heading: "Challenge",
+        lead: "An AI investigator must stick to the evidence and never run unsafe fixes.",
+        points: ["Cite real evidence", "Say 'inconclusive' when the evidence isn't there"],
         body: "An AI investigator must cite real evidence, say 'inconclusive' when the evidence isn't there, and never run unsafe fixes.",
         diagramState: {
           show: ["hermes", "mcp", "otel", "remediation", "hermes-mcp", "mcp-otel"],
@@ -1304,6 +1439,12 @@ export const stories: Story[] = [
       {
         id: "approach",
         heading: "What I'm building",
+        lead: "A deterministic baseline today, with the agent pieces planned next.",
+        points: [
+          "Read-only tools, evidence-linked JSON diagnoses, regression evals",
+          "A versioned investigation skill",
+          "Next: Hermes agent, MCP tools, OpenTelemetry data, a React console",
+        ],
         body: "A deterministic baseline today: read-only tools, evidence-linked JSON diagnoses, a versioned investigation skill, and regression evals. Next: Hermes agent, MCP tools, OpenTelemetry data, and a React console.",
         diagramState: {
           show: [
@@ -1326,6 +1467,7 @@ export const stories: Story[] = [
       {
         id: "result",
         heading: "Result (so far)",
+        lead: "Baseline diagnoses a sample checkout/payment incident with evidence IDs, and returns 'inconclusive' when evidence is missing.",
         body: "Baseline diagnoses a sample checkout/payment incident with evidence IDs, and returns 'inconclusive' when evidence is missing.",
         highlights: [{ type: "chip", text: "In progress" }],
         diagramState: {
@@ -1348,6 +1490,7 @@ export const stories: Story[] = [
       {
         id: "learned",
         heading: "Learned / next",
+        lead: "Design the safety boundary first: the agent investigates, the application decides what's allowed.",
         body: "Design the safety boundary first: the agent investigates, the application decides what's allowed.",
         needsReview: true,
         diagramState: {
