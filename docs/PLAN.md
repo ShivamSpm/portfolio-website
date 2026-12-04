@@ -120,7 +120,7 @@ The design mockups for reference are on Shivam's design canvas, "Shivam Portfoli
 2. **Hero:**
    - **Left:** status row ("● Open to work · San Francisco · Remote or onsite"), then the serif headline, sub-copy, and CTAs: *Read the stories* (primary) and *Resume (PDF)*, plus GitHub, LinkedIn, and X icon buttons.
    - **Right:** the *"How I build"* live schematic (Blueprint style, mono labels). It shows Interface → APIs → AI agents, with an AWS foundation bar beneath and packets flowing.
-3. **Impact strip:** four big numbers with count-up, each a button that opens its story: −80%, −60%, 10%, 3rd.
+3. **Impact strip:** five big numbers with count-up, each a button that opens its story: 2 (sprints), −85%, −60%, 10%, 3rd.
 4. **Selected work** (editorial table of contents): four rows with number, serif title, mono category, and big accent metric on the right. Each row opens a story pop-up.
 5. **Projects:** a 2×2 grid of cards. Each card has a title, one-line pitch, stack tags, badges (`Hackathon build`, `Live demo`, `In progress`), and a small animated thumbnail of its own diagram. Each card opens a story pop-up. Repo and demo links appear inside the story.
 6. **Experience timeline:** a vertical timeline with a mono date column and serif role titles, with an expandable "Highlights" list per role.
@@ -214,7 +214,8 @@ siteUrl: "https://shivam-mahajan-portfolio.vercel.app"
 
 | Number | Caption | Opens |
 |---|---|---|
-| −80% | API response time | `faster-api` |
+| 2 | sprints from an ambiguous spec to a clean production launch, leading 3 developers | `integrations` |
+| −85% | API response time: 22 minutes to 3 | `faster-api` |
 | −60% | manual effort with AI agents | `ai-agents` |
 | 10% | of error messages were silently lost. Found and fixed. | `missing-errors` |
 | 3rd | place, AI-Native Talent Hunt Hackathon, SF Tech Week 2026 | `hackathon-3rd-place` |
