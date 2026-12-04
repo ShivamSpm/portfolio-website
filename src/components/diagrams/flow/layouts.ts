@@ -54,43 +54,43 @@ export const flowLayouts: Partial<Record<StorySlug, FlowLayouts>> = {
     },
   },
 
-  // The manual path runs along the top; the agents zigzag below it inside the
-  // "Tracing + evals" band.
+  // Plan and code run along the top; the developer's PR drops to the review row below.
   "ai-agents": {
     wide: {
       w: 680,
-      h: 370,
+      h: 360,
       nodes: {
-        req: { x: 80, y: 90, w: 110 },
-        ado: { x: 250, y: 90, w: 110 },
-        code: { x: 420, y: 90, w: 110 },
-        eng: { x: 590, y: 90, w: 110 },
-        plan: { x: 165, y: 260, w: 140 },
-        impl: { x: 335, y: 260, w: 140 },
-        review: { x: 505, y: 260, w: 140 },
+        req: { x: 60, y: 90, w: 96 },
+        preplan: { x: 185, y: 90, w: 110 },
+        ado: { x: 325, y: 90, w: 125 },
+        impl: { x: 465, y: 90, w: 115 },
+        dev: { x: 605, y: 90, w: 110 },
+        pr: { x: 60, y: 285, w: 96 },
+        reviewer: { x: 185, y: 285, w: 110 },
+        verifier: { x: 325, y: 285, w: 125 },
+        comments: { x: 465, y: 285, w: 115 },
+        eng: { x: 605, y: 285, w: 110 },
       },
-      // L-shaped hops between the rows, so the six agent edges don't merge into one line.
-      edges: {
-        "req-plan": { route: "vh" },
-        "plan-ado": { route: "hv" },
-        "ado-impl": { route: "vh" },
-        "impl-code": { route: "hv" },
-        "code-review": { route: "vh" },
-        "review-eng": { route: "hv" },
-      },
+      edges: { "dev-pr": { route: "vhv" } },
     },
+    // Two columns: plan and code down the left, review down the right. The PR edge
+    // climbs the gutter between them.
     narrow: {
       w: 340,
-      h: 540,
+      h: 490,
       nodes: {
-        req: { x: 85, y: 40, w: 150 },
-        ado: { x: 85, y: 190, w: 150 },
-        code: { x: 85, y: 340, w: 150 },
-        eng: { x: 85, y: 490, w: 150 },
-        plan: { x: 255, y: 115, w: 150 },
-        impl: { x: 255, y: 265, w: 150 },
-        review: { x: 255, y: 415, w: 150 },
+        req: { x: 80, y: 40, w: 130 },
+        preplan: { x: 80, y: 135, w: 130 },
+        ado: { x: 80, y: 230, w: 130 },
+        impl: { x: 80, y: 325, w: 130 },
+        dev: { x: 80, y: 440, w: 130 },
+        pr: { x: 260, y: 40, w: 130 },
+        reviewer: { x: 260, y: 135, w: 130 },
+        verifier: { x: 260, y: 230, w: 130 },
+        comments: { x: 260, y: 335, w: 130 },
+        eng: { x: 260, y: 440, w: 130 },
       },
+      edges: { "dev-pr": { route: "hvh" } },
     },
   },
 

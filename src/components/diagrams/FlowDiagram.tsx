@@ -115,17 +115,6 @@ export function FlowChart({
               strokeDasharray="5 5"
               className={hi(g.id) ? "stroke-accent" : "stroke-muted"}
             />
-            {full && (
-              <text
-                x={box.x0 + 12}
-                y={box.y1 - 9}
-                fontSize={SUB_SIZE}
-                letterSpacing="0.04em"
-                className={`font-mono ${hi(g.id) ? "fill-accent" : "fill-muted"}`}
-              >
-                {g.label.toUpperCase()}
-              </text>
-            )}
           </m.g>
         );
       })}
@@ -226,6 +215,32 @@ export function FlowChart({
       })}
 
       {/* Edge labels, callouts and the tagline sit on top. */}
+      {/* Group labels sit above the edges, with a cut-out in the canvas color, so an
+          edge leaving the band passes under the text instead of through it. */}
+      {full &&
+        spec.groups?.map((g) => {
+          const box = groups.get(g.id);
+          if (!box) return null;
+          return (
+            <m.text
+              key={`${g.id}-label`}
+              x={box.x0 + 12}
+              y={box.y1 - 9}
+              fontSize={SUB_SIZE}
+              letterSpacing="0.04em"
+              strokeWidth={5}
+              strokeLinejoin="round"
+              paintOrder="stroke"
+              className={`stroke-surface-2 font-mono ${hi(g.id) ? "fill-accent" : "fill-muted"}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: opacityOf(g.id) }}
+              transition={t(g.id)}
+            >
+              {g.label.toUpperCase()}
+            </m.text>
+          );
+        })}
+
       {full &&
         edges.map(({ edge, points }) => {
           if (!edge.label) return null;

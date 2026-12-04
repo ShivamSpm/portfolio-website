@@ -12,7 +12,7 @@ export const skillGroups: SkillGroup[] = [
       },
       {
         name: "TypeScript",
-        usedIn: ["ai-agents", "vacate", "hollow-manor", "appeal-agent", "incident-investigator"],
+        usedIn: ["vacate", "hollow-manor", "appeal-agent", "incident-investigator"],
       },
       { name: "JavaScript" },
       { name: "C#", usedIn: ["integrations", "faster-api", "missing-errors"] },
