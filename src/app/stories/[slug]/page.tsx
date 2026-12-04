@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { storyUi } from "@/content/home";
 import { getNextStory, getStory, stories } from "@/content/stories";
 import { Container } from "@/components/ui/Container";
+import { FullStory } from "@/components/story/FullStory";
 import { StoryPlayer } from "@/components/story/StoryPlayer";
 import { storyMetadata } from "@/lib/storyMetadata";
 
@@ -32,6 +33,19 @@ async function Story({ params }: { params: PageProps<"/stories/[slug]">["params"
           {storyUi.nextStory}
         </a>
       </div>
+      {/* The long version, in the page so search engines and shared links get all of it. */}
+      <section
+        id="full-story"
+        aria-labelledby="full-story-title"
+        className="mt-16 scroll-mt-20 border-t border-line pt-10"
+      >
+        <h2 id="full-story-title" className="label-mono text-muted">
+          {storyUi.fullStoryTitle}
+        </h2>
+        <div className="mt-6">
+          <FullStory story={story} headingAs="h3" />
+        </div>
+      </section>
     </>
   );
 }

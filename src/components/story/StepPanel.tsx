@@ -98,13 +98,20 @@ function Highlight({ h }: { h: StepHighlight }) {
   }
 }
 
-// Right-hand column: counter, heading, body, highlights and (on "What I did") the stack.
+/** The words a step shows in the pop-up: its lead and bullets, or its full body. */
+export function shortText(step: StoryStep) {
+  return step.lead ? [step.lead, ...(step.points ?? [])].join(" ") : step.body;
+}
+
+// Right-hand column: counter, headline, bullets (or body), highlights, the stack on
+// "What I did", and the way into the full story.
 export function StepPanel({
   story,
   step,
   index,
   count,
   headingAs: Heading,
+  fullStory,
 }: {
   story: Story;
   step: StoryStep;
@@ -112,8 +119,14 @@ export function StepPanel({
   count: number;
   /** One level below the story title: h2 on the full page, h3 in the dialog. */
   headingAs: "h2" | "h3";
+  /** The "Read the full story" control. */
+  fullStory?: React.ReactNode;
 }) {
   const reduced = useReducedMotion();
+  // In the short format, reference lists (test plans, settings) live in the full story.
+  const highlights = step.lead
+    ? step.highlights?.filter((h) => h.type !== "list")
+    : step.highlights;
   return (
     <m.div
       key={step.id}
@@ -127,14 +140,29 @@ export function StepPanel({
           {pad(index + 1)} / {pad(count)} — {storyUi.stepLabels[step.id]}
         </p>
         <Heading className="mt-3 font-display text-[26px] leading-tight text-ink">
-          {step.heading}
+          {step.lead ?? step.heading}
         </Heading>
       </div>
-      <p className="mt-4 text-[17px] leading-relaxed text-muted">{step.body}</p>
+      {step.lead ? (
+        step.points && (
+          <ul className="mt-5 space-y-2.5 text-[17px] leading-snug text-muted">
+            {step.points.map((point) => (
+              <li
+                key={point}
+                className="relative pl-5 before:absolute before:top-[0.65em] before:left-0 before:size-1.5 before:rounded-full before:bg-accent"
+              >
+                {point}
+              </li>
+            ))}
+          </ul>
+        )
+      ) : (
+        <p className="mt-4 text-[17px] leading-relaxed text-muted">{step.body}</p>
+      )}
 
-      {step.highlights && (
+      {highlights && highlights.length > 0 && (
         <div className="mt-7 space-y-6">
-          {step.highlights.map((h, i) => (
+          {highlights.map((h, i) => (
             <Highlight key={i} h={h} />
           ))}
         </div>
@@ -152,6 +180,8 @@ export function StepPanel({
           </ul>
         </div>
       )}
+
+      {fullStory && <div className="mt-7">{fullStory}</div>}
     </m.div>
   );
 }

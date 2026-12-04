@@ -1,18 +1,15 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getNextStory, getStory, stories } from "@/content/stories";
 import { StoryDialog, StoryDialogLoading } from "@/components/story/StoryDialog";
 import { StoryPlayer } from "@/components/story/StoryPlayer";
-import { storyMetadata } from "@/lib/storyMetadata";
 
 export function generateStaticParams() {
   return stories.map((s) => ({ slug: s.slug }));
 }
 
-export function generateMetadata({ params }: PageProps<"/stories/[slug]">): Promise<Metadata> {
-  return storyMetadata(params);
-}
+// No generateMetadata here: reading params in it blocks the pop-up's prefetch. The
+// full-page route keeps the story's title, description and share image.
 
 async function Story({ params }: { params: PageProps<"/stories/[slug]">["params"] }) {
   const { slug } = await params;
