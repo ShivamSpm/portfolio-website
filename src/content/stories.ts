@@ -279,7 +279,7 @@ export const stories: Story[] = [
       "Agents that turn requirements into Azure DevOps plans and code, plus a PR reviewer whose every finding a second agent tries to disprove.",
     needsReview: true,
     reviewNote: "Stack: confirm the evals were written in Python.",
-    stack: ["GitHub Copilot", "Azure DevOps MCP", "Python", "tracing", "evals"],
+    stack: ["GitHub Copilot", "Azure DevOps MCP", "Python", "OpenTelemetry", "evals"],
     diagram: {
       kind: "flow",
       nodes: [
@@ -349,10 +349,32 @@ export const stories: Story[] = [
         points: [
           "Pre-planning agent writes the plan; implementation agent codes each story from it",
           "Verifier accepts, rejects or sends back each finding, using the diff and repo context",
-          "Tracing and a 60-case eval set on the planning and coding agents",
+          "OpenTelemetry tracing and a 60-case eval set on the planning and coding agents",
         ],
-        body: "I built the agents in GitHub Copilot with the Azure DevOps MCP server. A pre-planning agent turns a requirements doc into a planning doc, and another agent creates the stories and tasks in Azure DevOps. The implementation agent reads a story or task with its planning doc and makes the changes; a developer checks them and opens the PR. The planning and coding agents run with tracing and a 60-case eval set. For review, I added an independent verifier. It classifies each finding as accepted, rejected or needing revision, based on its evidence, its impact, its relevance to the PR and whether it duplicates an existing comment. It also gets the PR diff and the relevant repository context, so it can catch security issues and convention violations the reviewer missed, not just critique the wording. The reviewer then writes the final comments from that feedback, with one revision pass. Stylistic, speculative or low-impact comments are dropped or moved to the summary, and severity comes from impact, likelihood and affected scope, so routine maintainability notes never show up as critical. The work-item agent also flags stories whose hours went past 120% of the estimate, a threshold the team agreed on, and adds them to the retro doc for discussion.",
+        body: "I built the agents in GitHub Copilot with the Azure DevOps MCP server. A pre-planning agent turns a requirements doc into a planning doc, and another agent creates the stories and tasks in Azure DevOps. The implementation agent reads a story or task with its planning doc and makes the changes; a developer checks them and opens the PR. The planning and coding agents run with OpenTelemetry tracing and a 60-case eval set: 20 pre-planning cases, 30 implementation cases and 10 end-to-end. Implementation cases apply the patch in a clean checkout and must pass the build, acceptance tests and regression tests, and every eval result keeps its trace ID, so a failed case leads straight to the run behind it. For review, I added an independent verifier. It classifies each finding as accepted, rejected or needing revision, based on its evidence, its impact, its relevance to the PR and whether it duplicates an existing comment. It also gets the PR diff and the relevant repository context, so it can catch security issues and convention violations the reviewer missed, not just critique the wording. The reviewer then writes the final comments from that feedback, with one revision pass. Stylistic, speculative or low-impact comments are dropped or moved to the summary, and severity comes from impact, likelihood and affected scope, so routine maintainability notes never show up as critical. The work-item agent also flags stories whose hours went past 120% of the estimate, a threshold the team agreed on, and adds them to the retro doc for discussion.",
         highlights: [
+          {
+            type: "list",
+            title: "The 60-case eval set",
+            items: [
+              "Built from past requirements and Azure DevOps stories, plus failures we had seen, like adding a status filter to a paginated endpoint",
+              "20 pre-planning cases: the plan covers the requirements, splits them into scoped stories, finds dependencies, gives each story testable acceptance criteria and flags missing or contradictory requirements",
+              "30 implementation cases on a repo pinned to a commit: the patch goes into a clean checkout and must pass the build, independently written acceptance tests and regression tests, and stay inside its story",
+              "Cases with a missing prerequisite pass only if the agent reports a clear blocker instead of guessing",
+              "10 end-to-end cases, requirements to plan to patch: failed checks show whether a requirement was dropped in planning, missed in code, or both",
+              "Scoring: deterministic checks for required fields and story structure, and a rubric for coverage, scope, dependencies and testable criteria, citing the requirement behind each failure",
+            ],
+          },
+          {
+            type: "list",
+            title: "Tracing",
+            items: [
+              "OpenTelemetry span per agent run, with child spans for model calls, Azure DevOps and repo lookups, plan validation, and build and test runs",
+              "End-to-end runs share one workflow trace, and each eval result stores its trace ID",
+              "Recorded: case ID, agent and prompt versions, repo commit, model, tokens, duration, tool errors and build or test outcome",
+              "Raw requirements, prompts and diffs are kept out of traces",
+            ],
+          },
           {
             type: "list",
             title: "Guardrails",
