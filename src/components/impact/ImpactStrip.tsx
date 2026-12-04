@@ -4,17 +4,18 @@ import { StoryLink } from "@/components/ui/StoryLink";
 import { Reveal } from "@/components/motion/Reveal";
 import { CountUp } from "./CountUp";
 
-// Four headline numbers; each opens its story and counts up once when scrolled into view.
+// Five headline numbers; each opens its story and counts up once when scrolled into view.
 export function ImpactStrip() {
   return (
     <Container>
-      <ul className="grid grid-cols-1 border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid grid-cols-1 border-t border-line sm:grid-cols-2 lg:grid-cols-5">
         {impact.map((item, i) => (
           <Reveal
             as="li"
             key={item.story}
             delay={i * 0.08}
-            className="border-b border-line lg:border-b-0"
+            // Two columns leave the fifth item alone on its row; let it take the full width.
+            className="border-b border-line sm:last:col-span-2 lg:border-b-0 lg:last:col-span-1"
           >
             <StoryLink
               slug={item.story}
