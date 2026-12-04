@@ -1,7 +1,7 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { storyUi, ui } from "@/content/home";
@@ -14,7 +14,8 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 import { DiagramCanvas } from "./DiagramCanvas";
 import { ProgressSegments } from "./ProgressSegments";
 import { StepControls } from "./StepControls";
-import { StepPanel } from "./StepPanel";
+import { FullStoryDialog } from "./FullStoryDialog";
+import { shortText, StepPanel } from "./StepPanel";
 
 const HOLD_MS = 10_000;
 const SWIPE_PX = 40;
@@ -52,15 +53,17 @@ export function StoryPlayer({
   const [keyboardFocus, setKeyboardFocus] = useState(false);
   const [held, setHeld] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
 
   const userPaused = playChoice === null ? reduced : playChoice === "pause";
-  const running = !userPaused && !hovered && !keyboardFocus && !held && !tabHidden && !finished;
+  const running =
+    !userPaused && !hovered && !keyboardFocus && !held && !tabHidden && !finished && !detailsOpen;
   const step = steps[index];
   const last = index === steps.length - 1;
 
   const progress = useAutoAdvance({
     stepKey: step.id,
-    durationMs: stepDuration(step.body, step.durationMs),
+    durationMs: stepDuration(shortText(step), step.durationMs),
     running,
     onComplete: () => (last ? setFinished(true) : setIndex((i) => i + 1)),
   });
@@ -75,6 +78,7 @@ export function StoryPlayer({
       setHovered(false);
       setKeyboardFocus(false);
       setHeld(false);
+      setDetailsOpen(false);
     };
   }, []);
 
@@ -128,6 +132,8 @@ export function StoryPlayer({
   useEffect(() => {
     keyHandler.current = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      // The full story sits on top; keys belong to it, not to the steps underneath.
+      if (detailsOpen) return;
       const target = e.target as HTMLElement;
       if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         e.preventDefault();
@@ -272,6 +278,20 @@ export function StoryPlayer({
             index={index}
             count={steps.length}
             headingAs={mode === "dialog" ? "h3" : "h2"}
+            fullStory={
+              mode === "dialog" ? (
+                <FullStoryDialog story={story} onOpenChange={setDetailsOpen} />
+              ) : (
+                // On the full page the long version is printed below the player.
+                <a
+                  href="#full-story"
+                  className="label-mono inline-flex min-h-11 items-center gap-2 text-accent hover:underline"
+                >
+                  {storyUi.fullStory}
+                  <ArrowRight aria-hidden className="size-3.5" strokeWidth={1.75} />
+                </a>
+              )
+            }
           />
         </div>
       </div>

@@ -4,9 +4,9 @@ import { animate, useMotionValue, type MotionValue } from "motion/react";
 import { useEffect, useRef } from "react";
 
 /** PLAN.md 5.3: long enough to read, never shorter than 6s. */
-export function stepDuration(body: string, override?: number): number {
+export function stepDuration(text: string, override?: number): number {
   if (override) return override;
-  const words = body.trim().split(/\s+/).length;
+  const words = text.trim().split(/\s+/).length;
   return Math.max(6000, words * 260);
 }
 

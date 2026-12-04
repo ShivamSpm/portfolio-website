@@ -112,6 +112,9 @@ export const skillsCopy = {
 
 // Story pop-up and full-page story.
 export const storyUi = {
+  fullStory: "Read the full story",
+  fullStoryTitle: "The full story",
+  backToStory: "Back to story",
   stepLabels: {
     situation: "Situation",
     challenge: "Challenge",

@@ -148,6 +148,13 @@ export type StepHighlight =
 export interface StoryStep extends Reviewable {
   id: StepId;
   heading: string;
+  /**
+   * Short version for the pop-up: one sentence (shown as the step's headline) and up
+   * to three short bullets. Steps without a lead show `body` in the pop-up instead.
+   */
+  lead?: string;
+  points?: string[];
+  /** The full narrative, shown in "Read the full story" and on the full page. */
   body: string;
   diagramState?: DiagramState;
   highlights?: StepHighlight[];
