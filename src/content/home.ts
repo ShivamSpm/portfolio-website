@@ -39,7 +39,7 @@ export const hero = {
 export const impact: { value: string; caption: string; story: StorySlug }[] = [
   {
     value: "3",
-    caption: "developers I led to ship an HR integration for 1,000+ employees. No production issues.",
+    caption: "developers I led to ship an integration for 1,000+ employees",
     story: "integrations",
   },
   { value: "−85%", caption: "API response time: 22 minutes to 3", story: "faster-api" },

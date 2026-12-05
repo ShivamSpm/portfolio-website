@@ -214,7 +214,7 @@ siteUrl: "https://shivam-mahajan-portfolio.vercel.app"
 
 | Number | Caption | Opens |
 |---|---|---|
-| 3 | developers I led to ship an HR integration for 1,000+ employees. No production issues. | `integrations` |
+| 3 | developers I led to ship an integration for 1,000+ employees | `integrations` |
 | −85% | API response time: 22 minutes to 3 | `faster-api` |
 | −60% | manual effort with AI agents | `ai-agents` |
 | 10% | of error messages were silently lost. Found and fixed. | `missing-errors` |

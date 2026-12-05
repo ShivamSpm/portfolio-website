@@ -29,7 +29,7 @@ export const stories: Story[] = [
     slug: "integrations",
     section: "work",
     order: 1,
-    title: "An HR integration I led end to end",
+    title: "An integration I led end to end",
     titleAccent: "I led end to end",
     org: "Mindex",
     category: "Technical leadership · Integrations",
