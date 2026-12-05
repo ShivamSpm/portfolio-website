@@ -14,7 +14,7 @@ export const nav = {
 } as const;
 
 export const hero = {
-  status: "Open to work · San Francisco · Remote or onsite",
+  status: "Open to work · Mumbai · Remote or onsite",
   // Three lines for the mask reveal. `accent` is rendered in accent italic.
   headline: ["A full-stack engineer", "who builds with AI —", "and ships it."],
   accent: "AI —",
@@ -67,7 +67,7 @@ export const sections = {
 
 export const about = {
   bio: {
-    text: "I'm a full-stack engineer in San Francisco. I've spent 3+ years shipping React and TypeScript products and AWS backends, and lately building AI agents that teams can trust, with tracing, evals, and humans in the loop. I like turning vague problems into working software quickly.",
+    text: "I'm a full-stack engineer in Mumbai. I've spent 3+ years shipping React and TypeScript products and AWS backends, and lately building AI agents that teams can trust, with tracing, evals, and humans in the loop. I like turning vague problems into working software quickly.",
     needsReview: true,
   },
   outsideTitle: "Outside of work",

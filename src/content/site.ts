@@ -4,7 +4,7 @@
 export const site = {
   name: "Shivam Mahajan",
   role: "Full-stack engineer who builds with AI",
-  location: "San Francisco, CA",
+  location: "Mumbai, India",
   availability: { openToWork: true, text: "Open to work · Remote or onsite" },
   email: "spmshivam@gmail.com",
   phone: "(585) 743-8485",

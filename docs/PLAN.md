@@ -118,7 +118,7 @@ The design mockups for reference are on Shivam's design canvas, "Shivam Portfoli
 
 1. **Nav (sticky, slim):** the name "Shivam Mahajan" in serif links to the top. Links: Work · Projects · Experience · About · Resume (external) · theme toggle. On mobile the links collapse into a simple menu sheet.
 2. **Hero:**
-   - **Left:** status row ("● Open to work · San Francisco · Remote or onsite"), then the serif headline, sub-copy, and CTAs: *Read the stories* (primary) and *Resume (PDF)*, plus GitHub, LinkedIn, and X icon buttons.
+   - **Left:** status row ("● Open to work · Mumbai · Remote or onsite"), then the serif headline, sub-copy, and CTAs: *Read the stories* (primary) and *Resume (PDF)*, plus GitHub, LinkedIn, and X icon buttons.
    - **Right:** the *"How I build"* live schematic (Blueprint style, mono labels). It shows Interface → APIs → AI agents, with an AWS foundation bar beneath and packets flowing.
 3. **Impact strip:** five big numbers with count-up, each a button that opens its story: 3 (developers led), −85%, −60%, 10%, 3rd.
 4. **Selected work** (editorial table of contents): four rows with number, serif title, mono category, and big accent metric on the right. Each row opens a story pop-up.
@@ -187,7 +187,7 @@ All facts below come from Shivam's resume, his GitHub READMEs, and his LinkedIn 
 ```ts
 name: "Shivam Mahajan"
 role: "Full-stack engineer who builds with AI"
-location: "San Francisco, CA"
+location: "Mumbai, India"
 availability: { openToWork: true, text: "Open to work · Remote or onsite" }
 email: "spmshivam@gmail.com"
 phone: "(585) 743-8485"            // Shivam approved showing it
@@ -410,7 +410,7 @@ Grouped, with "used in" links to story slugs where applicable:
 
 ### 6.7 About and outside of work
 
-- **About [CONFIRM]:** "I'm a full-stack engineer in San Francisco. I've spent 3+ years shipping React and TypeScript products and AWS backends, and lately building AI agents that teams can trust, with tracing, evals, and humans in the loop. I like turning vague problems into working software quickly."
+- **About [CONFIRM]:** "I'm a full-stack engineer in Mumbai. I've spent 3+ years shipping React and TypeScript products and AWS backends, and lately building AI agents that teams can trust, with tracing, evals, and humans in the loop. I like turning vague problems into working software quickly."
 - **Outside of work:** Boxing · Swimming · Hiking, each with a simple line icon and its name only. No invented details.
 
 ---
