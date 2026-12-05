@@ -542,7 +542,7 @@ export const stories: Story[] = [
     titleAccent: "I built solo",
     org: "Mindex",
     category: "Full stack · Data",
-    metric: { value: "50+ hrs", label: "saved each quarter" },
+    metric: { value: "10+ hrs", label: "saved every week" },
     pitch:
       "Replaced a client's weekly spreadsheet routine with a dashboard over their medical-equipment data: an S3-to-PostgreSQL pipeline, Lambda APIs and a React front end, built solo in about two months.",
     stack: [
@@ -594,7 +594,7 @@ export const stories: Story[] = [
           "Download, combine in Excel, pivot, compare time periods",
           "10+ hours a week, hunting for downtime, failure patterns and machines due for service",
         ],
-        body: "At Mindex I worked with a client that runs medical equipment across about 12 locations, 6–7 machines each, with over 1,000 records a day. In standups they described their operations team going through machine telemetry and maintenance data every week to find downtime, failure patterns and machines that might need servicing. The raw data already landed in S3 as CSV files every few hours, but there was no easy way to analyze it: the team downloaded files, combined them in Excel, built pivot tables and compared time periods by hand, more than 10 hours a week. A better way had come up before; I pushed for a dashboard and gave the input that shaped it.",
+        body: "At Mindex I worked with a client that runs medical equipment across about 12 locations, 6–7 machines each, with over 1,000 records a day. In standups they described their operations team going through machine telemetry and maintenance data every week to find downtime, failure patterns and machines that might need servicing. The raw data already landed in S3 as CSV files every few hours, but there was no easy way to analyze it: the team downloaded files, combined them in Excel, built pivot tables and compared time periods by hand, more than 10 hours every week. A better way had come up before; I pushed for a dashboard and gave the input that shaped it.",
         needsReview: true,
         reviewNote: "Is it 6–7 machines at each location?",
         diagramState: {
@@ -664,21 +664,18 @@ export const stories: Story[] = [
       {
         id: "result",
         heading: "Result",
-        lead: "The team's weekly analysis time dropped by about 40%, more than 50 hours a quarter.",
+        lead: "The dashboard saved the team more than 10 hours of manual analysis every week.",
         points: [
           "Released to a small group first; their feedback cut the landing page to the 4–5 metrics they used",
           "Slow multi-month queries fixed with indexes and pre-aggregated chart data",
           "Built in about two months, before I moved to another project",
         ],
-        body: "We released the dashboard to a small group of client users first and collected feedback before expanding it. The biggest change was that we showed too many metrics at once, so I cut the landing page down to the four or five metrics they used regularly and moved the detailed analysis into separate views. When users started querying several months of history, some requests took several seconds. I added indexes on the most-filtered columns and changed the chart APIs to return already-aggregated results instead of thousands of records, which brought most requests down to a second or two. The team had been spending more than 10 hours a week on this; with the dashboard doing most of it, they estimated a saving of more than 50 hours a quarter. I worked on it for about two months, then moved to another project.",
-        needsReview: true,
-        reviewNote: "Numbers read as: 10+ hrs/week before, ~40% of it saved, about 50+ hrs/quarter.",
+        body: "We released the dashboard to a small group of client users first and collected feedback before expanding it. The biggest change was that we showed too many metrics at once, so I cut the landing page down to the four or five metrics they used regularly and moved the detailed analysis into separate views. When users started querying several months of history, some requests took several seconds. I added indexes on the most-filtered columns and changed the chart APIs to return already-aggregated results instead of thousands of records, which brought most requests down to a second or two. By replacing the weekly download-and-pivot routine, the dashboard saved the team more than 10 hours of manual analysis every week. I worked on it for about two months, then moved to another project.",
         highlights: [
           {
             type: "metrics",
             items: [
-              { value: "−40%", label: "weekly analysis time" },
-              { value: "50+ hrs", label: "saved each quarter" },
+              { value: "10+ hrs", label: "saved every week" },
             ],
           },
         ],

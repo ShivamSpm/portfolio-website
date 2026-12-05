@@ -384,7 +384,7 @@ Below, **[CONFIRM]** marks drafted wording Shivam must approve, and **TODO(shiva
 
 - **Software Engineer, Mindex** · Oct 2023 – Jul 2026. Show no location.
   - Led a team of 3 developers, working with clients on end-to-end enhancements across 3 event-driven microservices (C#, Angular, AWS Lambda, CloudFormation).
-  - Built a dashboard web app (Python, React, TypeScript, SQL, AWS) that saves stakeholders 50+ hours of analysis each quarter.
+  - Built a dashboard web app (Python, React, TypeScript, SQL, AWS) that saves stakeholders 10+ hours of analysis every week.
   - Turned ambiguous customer requirements into Python and SQL automation, reducing manual effort by 50%.
   - Links to stories: AI agents, the 80% faster API, the missing errors.
 - **Software Engineer Intern, Mindex** · Jan 2022 – Aug 2022
