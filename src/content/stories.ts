@@ -29,13 +29,13 @@ export const stories: Story[] = [
     slug: "integrations",
     section: "work",
     order: 1,
-    title: "The first integration I led",
-    titleAccent: "I led",
+    title: "An integration I led end to end",
+    titleAccent: "I led end to end",
     org: "Mindex",
     category: "Technical leadership · Integrations",
-    metric: { value: "2 sprints", label: "from requirements to production" },
+    metric: { value: "3", label: "developers led" },
     pitch:
-      "Led three developers through syncing employee data between two HR platforms: turned an ambiguous spec into 25–30 tasks, mapped a 5-level org tree across systems, and shipped on time with a clean launch.",
+      "Led three developers on an integration syncing 1,000+ employees between two HR platforms: worked out an ambiguous spec with the client, designed the org-tree mapping, and shipped on time with no production issues.",
     stack: [
       "C#",
       "AWS Lambda",
@@ -84,11 +84,11 @@ export const stories: Story[] = [
       {
         id: "situation",
         heading: "Situation",
-        lead: "I volunteered to lead my first integration: syncing employee data between two HR platforms.",
+        lead: "I volunteered to lead an integration syncing employee data between two HR platforms.",
         points: [
-          "AWS Lambdas chained by EventBridge, on a webhook or every 15 minutes",
-          "1,000+ employees per integration",
           "A team of three developers",
+          "1,000+ employees per integration",
+          "AWS Lambdas chained by EventBridge, on a webhook or every 15 minutes",
         ],
         body: "At Mindex I worked on integrations that sync employee data between HR platforms and payroll data between payroll platforms. Each one is a chain of AWS Lambdas linked by EventBridge events, started by a webhook or a 15-minute schedule. When I joined, I studied how the senior engineer turned requirements into a design and tasks. After a couple of integrations, I volunteered to lead the next one, syncing employee data between two HR platforms, with a team of three developers.",
         diagramState: {
@@ -175,19 +175,19 @@ export const stories: Story[] = [
       {
         id: "result",
         heading: "Result",
-        lead: "Delivered on time, with a clean production launch.",
+        lead: "Delivered on time, with no issues in the production release.",
         points: [
-          "No issues in the production release",
+          "UAT bugs fixed on priority within two days",
           "Watched support tickets after launch: it ran smoothly",
           "Good feedback from the client",
         ],
-        body: "We delivered within the deadline: about two sprints from requirements through UAT. The production release was clean, UAT bugs were fixed on priority within two days, and I watched the support tickets after launch. It ran smoothly, and the client's feedback was good.",
+        body: "We delivered within the deadline. The production release had no issues, UAT bugs were fixed on priority within two days, and I watched the support tickets after launch. It ran smoothly, and the client's feedback was good.",
         highlights: [
           {
             type: "metrics",
             items: [
-              { value: "2 sprints", label: "requirements to production" },
-              { value: "2 days", label: "to fix UAT bugs" },
+              { value: "1,000+", label: "employees synced" },
+              { value: "0", label: "issues at production launch" },
             ],
           },
           {
