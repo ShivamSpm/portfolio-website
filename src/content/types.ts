@@ -15,6 +15,7 @@ export interface Reviewable {
 export const storySlugs = [
   "integrations",
   "ai-agents",
+  "analytics-dashboard",
   "faster-api",
   "missing-errors",
   "hackathon-3rd-place",

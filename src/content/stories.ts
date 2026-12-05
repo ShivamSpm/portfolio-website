@@ -535,9 +535,212 @@ export const stories: Story[] = [
 
   // ---------------------------------------------------------------- WORK 03
   {
-    slug: "faster-api",
+    slug: "analytics-dashboard",
     section: "work",
     order: 3,
+    title: "An analytics dashboard I built solo",
+    titleAccent: "I built solo",
+    org: "Mindex",
+    category: "Full stack · Data",
+    metric: { value: "50+ hrs", label: "saved each quarter" },
+    pitch:
+      "Replaced a client's weekly spreadsheet routine with a dashboard over their medical-equipment data: an S3-to-PostgreSQL pipeline, Lambda APIs and a React front end, built solo in about two months.",
+    stack: [
+      "Python",
+      "React",
+      "TypeScript",
+      "SQL",
+      "PostgreSQL",
+      "AWS Lambda",
+      "API Gateway",
+      "Amazon S3",
+      "Amazon RDS",
+      "CloudWatch",
+    ],
+    diagram: {
+      kind: "flow",
+      nodes: [
+        { id: "s3", label: "Amazon S3", sublabel: "CSVs every few hours" },
+        { id: "ingest", label: "Ingest Lambda", sublabel: "validate, dedupe, normalize" },
+        { id: "rds", label: "PostgreSQL", sublabel: "on RDS, indexed" },
+        { id: "api", label: "API Gateway + Lambda", sublabel: "records + aggregates" },
+        { id: "ui", label: "React dashboard", sublabel: "filters, cards, charts" },
+        { id: "users", label: "Operations team" },
+        { id: "excel", label: "Excel", sublabel: "download, combine, pivot" },
+        { id: "cw", label: "CloudWatch", sublabel: "metrics + alerts" },
+      ],
+      edges: [
+        // The weekly manual routine, shown before the dashboard exists.
+        { id: "s3-excel", from: "s3", to: "excel", label: "by hand" },
+        { id: "excel-users", from: "excel", to: "users", label: "every week" },
+        // The pipeline.
+        { id: "s3-ingest", from: "s3", to: "ingest" },
+        { id: "ingest-rds", from: "ingest", to: "rds" },
+        { id: "rds-api", from: "rds", to: "api" },
+        { id: "api-ui", from: "api", to: "ui" },
+        { id: "ui-users", from: "ui", to: "users" },
+        { id: "ingest-cw", from: "ingest", to: "cw" },
+        { id: "api-cw", from: "api", to: "cw" },
+      ],
+      mobile: "vertical",
+    },
+    steps: [
+      {
+        id: "situation",
+        heading: "Situation",
+        lead: "A client's operations team went through their medical-equipment data by hand every week.",
+        points: [
+          "Telemetry and maintenance CSVs landed in S3 every few hours",
+          "Download, combine in Excel, pivot, compare time periods",
+          "10+ hours a week, hunting for downtime, failure patterns and machines due for service",
+        ],
+        body: "At Mindex I worked with a client that runs medical equipment across about 12 locations, 6–7 machines each, with over 1,000 records a day. In standups they described their operations team going through machine telemetry and maintenance data every week to find downtime, failure patterns and machines that might need servicing. The raw data already landed in S3 as CSV files every few hours, but there was no easy way to analyze it: the team downloaded files, combined them in Excel, built pivot tables and compared time periods by hand, more than 10 hours a week. A better way had come up before; I pushed for a dashboard and gave the input that shaped it.",
+        needsReview: true,
+        reviewNote: "Is it 6–7 machines at each location?",
+        diagramState: {
+          show: ["s3", "excel", "users", "s3-excel", "excel-users"],
+          flow: ["s3-excel", "excel-users"],
+        },
+      },
+      {
+        id: "challenge",
+        heading: "Challenge",
+        lead: "It had to answer the questions the team actually asked, over months of imperfect data.",
+        points: [
+          "Months of history to filter and aggregate, tens of thousands of rows per query",
+          "A source system sometimes re-sent the same batch",
+          "One bad row shouldn't stop a whole file",
+        ],
+        body: "Before designing anything, I sat with the people doing the analysis and asked which fields they looked at most, what questions they were answering, how much history they needed and which calculations they kept redoing by hand. The dashboard had to filter and aggregate several months of history, where one date range could return tens of thousands of records. And the data wasn't clean: a source system occasionally re-sent the same batch, and some rows were malformed.",
+        highlights: [
+          {
+            type: "list",
+            title: "What the team needed",
+            items: [
+              "Fields: machine ID, location, machine type, operating hours, downtime, error codes, maintenance status",
+              "Total downtime by location",
+              "Machines with the most failures",
+              "Average operating hours before an error",
+              "Trends over time",
+            ],
+          },
+        ],
+        diagramState: {
+          show: ["s3", "excel", "users", "s3-excel", "excel-users"],
+          highlight: ["excel"],
+        },
+      },
+      {
+        id: "approach",
+        heading: "What I did",
+        lead: "I designed and built it end to end: an S3-triggered pipeline into PostgreSQL, Lambda APIs and a React dashboard.",
+        points: [
+          "Idempotent ingest: duplicates dropped, bad rows logged instead of failing the file",
+          "Aggregation done in SQL, behind separate APIs for records and stats",
+          "CloudWatch metrics, with an alert when ingestion fails repeatedly",
+        ],
+        body: "I was the only engineer building it and made most of the decisions with the client; a senior engineer guided me through the initial infrastructure choices. Each new file in S3 triggers a Python Lambda that validates and transforms the data and stores normalized records in PostgreSQL on RDS. I didn't let the dashboard query S3 directly: users needed to filter and aggregate months of history, and a database made those queries efficient and kept the schema stable even when the incoming files changed slightly. A unique key on machine ID and timestamp makes ingestion idempotent, so a re-sent batch never creates duplicates, and malformed rows are logged with enough detail to troubleshoot while the valid ones still load. The React and TypeScript front end has a table filterable by date range, location, machine type, status and machine ID, paginated for large ranges, plus summary cards and charts: total downtime, average downtime per machine, machines with errors, the most common error codes, downtime by location and failures over time. Behind API Gateway, separate Lambda endpoints serve the raw records and the aggregated statistics, and the aggregation runs in SQL with GROUP BY instead of in Python, so Lambda handles less data and responds faster. CloudWatch tracks ingestion failures and API errors, with an alert if the pipeline fails repeatedly, so we'd know before users noticed missing data.",
+        diagramState: {
+          show: [
+            "s3",
+            "ingest",
+            "rds",
+            "api",
+            "ui",
+            "users",
+            "cw",
+            "s3-ingest",
+            "ingest-rds",
+            "rds-api",
+            "api-ui",
+            "ui-users",
+            "ingest-cw",
+            "api-cw",
+          ],
+          highlight: ["ingest", "rds", "api", "ui"],
+          flow: ["s3-ingest", "ingest-rds", "rds-api", "api-ui", "ui-users"],
+        },
+      },
+      {
+        id: "result",
+        heading: "Result",
+        lead: "The team's weekly analysis time dropped by about 40%, more than 50 hours a quarter.",
+        points: [
+          "Released to a small group first; their feedback cut the landing page to the 4–5 metrics they used",
+          "Slow multi-month queries fixed with indexes and pre-aggregated chart data",
+          "Built in about two months, before I moved to another project",
+        ],
+        body: "We released the dashboard to a small group of client users first and collected feedback before expanding it. The biggest change was that we showed too many metrics at once, so I cut the landing page down to the four or five metrics they used regularly and moved the detailed analysis into separate views. When users started querying several months of history, some requests took several seconds. I added indexes on the most-filtered columns and changed the chart APIs to return already-aggregated results instead of thousands of records, which brought most requests down to a second or two. The team had been spending more than 10 hours a week on this; with the dashboard doing most of it, they estimated a saving of more than 50 hours a quarter. I worked on it for about two months, then moved to another project.",
+        needsReview: true,
+        reviewNote: "Numbers read as: 10+ hrs/week before, ~40% of it saved, about 50+ hrs/quarter.",
+        highlights: [
+          {
+            type: "metrics",
+            items: [
+              { value: "−40%", label: "weekly analysis time" },
+              { value: "50+ hrs", label: "saved each quarter" },
+            ],
+          },
+        ],
+        diagramState: {
+          show: [
+            "s3",
+            "ingest",
+            "rds",
+            "api",
+            "ui",
+            "users",
+            "cw",
+            "s3-ingest",
+            "ingest-rds",
+            "rds-api",
+            "api-ui",
+            "ui-users",
+            "ingest-cw",
+            "api-cw",
+          ],
+          highlight: ["ui", "users"],
+          flow: ["s3-ingest", "ingest-rds", "rds-api", "api-ui", "ui-users"],
+        },
+      },
+      {
+        id: "learned",
+        heading: "Learned",
+        lead: "Start from the questions users actually ask, then cut whatever they don't use.",
+        points: [
+          "Interviewing the analysts decided the fields, filters and charts",
+          "The first release still showed too much; feedback trimmed it",
+        ],
+        body: "Starting from how the team actually worked, their fields, their questions and their repeated calculations, decided what to build. Even so, the first release showed too much, and a small early rollout is what told us which metrics mattered.",
+        needsReview: true,
+        diagramState: {
+          show: [
+            "s3",
+            "ingest",
+            "rds",
+            "api",
+            "ui",
+            "users",
+            "cw",
+            "s3-ingest",
+            "ingest-rds",
+            "rds-api",
+            "api-ui",
+            "ui-users",
+            "ingest-cw",
+            "api-cw",
+          ],
+          highlight: ["users"],
+        },
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------- WORK 04
+  {
+    slug: "faster-api",
+    section: "work",
+    order: 4,
     title: "A 22-minute API call, cut to 3",
     titleAccent: "cut to 3",
     org: "Mindex",
@@ -648,11 +851,11 @@ export const stories: Story[] = [
     ],
   },
 
-  // ---------------------------------------------------------------- WORK 04
+  // ---------------------------------------------------------------- WORK 05
   {
     slug: "missing-errors",
     section: "work",
-    order: 4,
+    order: 5,
     title: "The case of the missing errors",
     org: "Mindex",
     category: "Reliability / observability",
@@ -750,11 +953,11 @@ export const stories: Story[] = [
     ],
   },
 
-  // ---------------------------------------------------------------- WORK 05
+  // ---------------------------------------------------------------- WORK 06
   {
     slug: "hackathon-3rd-place",
     section: "work",
-    order: 5,
+    order: 6,
     title: "Third place at SF Tech Week",
     org: "AI-Native Talent Hunt Hackathon",
     category: "Oct 2026",

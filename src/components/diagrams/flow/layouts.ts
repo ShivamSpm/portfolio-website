@@ -94,6 +94,49 @@ export const flowLayouts: Partial<Record<StorySlug, FlowLayouts>> = {
     },
   },
 
+  // The pipeline runs along the top; the manual Excel routine (shown first) and
+  // CloudWatch share the row below, never at the same time.
+  "analytics-dashboard": {
+    wide: {
+      w: 680,
+      h: 310,
+      nodes: {
+        s3: { x: 65, y: 80, w: 110 },
+        ingest: { x: 200, y: 80, w: 125 },
+        rds: { x: 340, y: 80, w: 115 },
+        api: { x: 480, y: 80, w: 125 },
+        ui: { x: 615, y: 80, w: 110 },
+        users: { x: 615, y: 245, w: 110 },
+        excel: { x: 340, y: 245, w: 130 },
+        cw: { x: 200, y: 245, w: 125 },
+      },
+      edges: {
+        "s3-excel": { route: "vh" },
+        "api-cw": { route: "vh" },
+      },
+    },
+    narrow: {
+      w: 340,
+      h: 520,
+      nodes: {
+        s3: { x: 110, y: 40, w: 180 },
+        ingest: { x: 110, y: 135, w: 180 },
+        rds: { x: 110, y: 230, w: 180 },
+        api: { x: 110, y: 325, w: 180 },
+        ui: { x: 110, y: 420, w: 180 },
+        users: { x: 110, y: 495, w: 180 },
+        cw: { x: 275, y: 230, w: 110 },
+        excel: { x: 275, y: 325, w: 110 },
+      },
+      edges: {
+        "s3-excel": { route: "hv" },
+        "excel-users": { route: "vh", label: { x: 267, y: 425, anchor: "end" } },
+        "ingest-cw": { route: "hv" },
+        "api-cw": { route: "hv" },
+      },
+    },
+  },
+
   vacate: {
     wide: {
       w: 680,

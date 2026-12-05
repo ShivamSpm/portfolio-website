@@ -11,7 +11,7 @@ export const roles: Role[] = [
       "Built a dashboard web app (Python, React, TypeScript, SQL, AWS) that saves stakeholders 50+ hours of analysis each quarter.",
       "Turned ambiguous customer requirements into Python and SQL automation, reducing manual effort by 50%.",
     ],
-    stories: ["integrations", "ai-agents", "faster-api", "missing-errors"],
+    stories: ["integrations", "ai-agents", "analytics-dashboard", "faster-api", "missing-errors"],
   },
   {
     title: "Software Engineer Intern",
