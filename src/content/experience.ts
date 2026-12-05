@@ -8,10 +8,10 @@ export const roles: Role[] = [
     dates: "Oct 2023 – Jul 2026",
     highlights: [
       "Led a team of 3 developers, working with clients on end-to-end enhancements across 3 event-driven microservices (C#, Angular, AWS Lambda, CloudFormation).",
-      "Built a dashboard web app (Python, React, TypeScript, SQL, AWS) that saves stakeholders 50+ hours of analysis each quarter.",
+      "Built a dashboard web app (Python, React, TypeScript, SQL, AWS) that saves stakeholders 10+ hours of analysis every week.",
       "Turned ambiguous customer requirements into Python and SQL automation, reducing manual effort by 50%.",
     ],
-    stories: ["integrations", "ai-agents", "faster-api", "missing-errors"],
+    stories: ["integrations", "ai-agents", "analytics-dashboard", "faster-api", "missing-errors"],
   },
   {
     title: "Software Engineer Intern",
