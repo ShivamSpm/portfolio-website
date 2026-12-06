@@ -1051,9 +1051,194 @@ export const stories: Story[] = [
 
   // ---------------------------------------------------------------- PROJECT 01
   {
-    slug: "vacate",
+    slug: "swarms",
     section: "project",
     order: 1,
+    title: "Swarms: 5 fixes merged into an open-source agent framework",
+    titleAccent: "5 fixes merged",
+    org: "Swarms · open source",
+    category: "Nov 2026 · Outside contributor",
+    role: "Found, reproduced and fixed bugs; 15 PRs opened, 5 merged",
+    metric: { value: "5", label: "PRs merged" },
+    pitch:
+      "Five fixes merged into a 7k+ star Python framework for multi-agent systems, including an LLM council whose members could recognize their own answer in an anonymous ranking.",
+    stack: ["Python", "LiteLLM", "pytest", "GitHub Actions"],
+    links: [
+      {
+        label: "Merged PRs",
+        href: "https://github.com/kyegomez/swarms/pulls?q=is%3Apr+author%3AShivamSpm+is%3Amerged",
+      },
+      {
+        label: "All my PRs",
+        href: "https://github.com/kyegomez/swarms/pulls?q=is%3Apr+author%3AShivamSpm",
+      },
+    ],
+    diagram: {
+      kind: "flow",
+      nodes: [
+        { id: "bug", label: "Bug on master", sublabel: "from an issue or my own testing" },
+        { id: "repro", label: "Reproduce", sublabel: "stubbed model, no network" },
+        { id: "test", label: "Failing test", sublabel: "fails on master" },
+        { id: "fix", label: "Smallest fix", sublabel: "+25 to +34 lines" },
+        { id: "pr", label: "PR with evidence", sublabel: "before / after, what's not changed" },
+        { id: "merged", label: "5 merged", sublabel: "LLM Council, AutoAgentBuilder, models" },
+        { id: "open", label: "10 open", sublabel: "benchmark CI, timeouts, A2A errors" },
+      ],
+      edges: [
+        { id: "bug-repro", from: "bug", to: "repro" },
+        { id: "repro-test", from: "repro", to: "test" },
+        { id: "test-fix", from: "test", to: "fix" },
+        { id: "fix-pr", from: "fix", to: "pr" },
+        { id: "pr-merged", from: "pr", to: "merged" },
+        { id: "pr-open", from: "pr", to: "open" },
+      ],
+      groups: [{ id: "each", label: "Every PR", members: ["repro", "test", "fix"] }],
+      mobile: "vertical",
+    },
+    steps: [
+      {
+        id: "situation",
+        heading: "Situation",
+        lead: "Swarms is an open-source Python framework for orchestrating multi-agent systems, with 7k+ stars on GitHub.",
+        points: [
+          "Hundreds of open issues and PRs",
+          "Contributor PRs are usually merged without review comments",
+          "So each PR has to carry its own proof",
+        ],
+        body: "Swarms is an open-source Python framework for orchestrating multi-agent systems, with 7k+ stars on GitHub. It has hundreds of open issues and PRs, and contributor PRs are usually merged without review comments, so each PR has to carry its own proof.",
+        diagramState: { show: ["bug"] },
+      },
+      {
+        id: "challenge",
+        heading: "Challenge",
+        lead: "The bugs worth fixing were the quiet ones: a multi-agent structure that runs, but does the wrong thing.",
+        points: [
+          "LLM Council members ranked answers \"anonymously\" with their own answer still in context",
+          "AutoAgentBuilder never actually forced the tool call it depends on",
+          "8 of 12 models random_models_on picks from had been shut down",
+        ],
+        body: "The bugs worth fixing were the quiet ones: a multi-agent structure that runs, but does the wrong thing. LLM Council shuffles and relabels the members' answers so each can rank them without knowing which is its own, but every ranking request still carried that member's own answer from the first round. AutoAgentBuilder can only build agents from a build_agents tool call, yet it let the model answer in prose, and the build then failed. And 8 of the 12 models that random_models_on picks from no longer worked, so about two picks in three failed.",
+        diagramState: { show: ["bug"], highlight: ["bug"] },
+      },
+      {
+        id: "approach",
+        heading: "What I did",
+        lead: "For every PR I reproduced the bug on master, wrote a test that fails there, then made the smallest fix that passes it.",
+        points: [
+          "Reproduced with a stubbed model, so the tests need no API keys",
+          "Kept each fix small: the merged PRs are +25 to +34 lines, tests included",
+          "Descriptions show before and after, and what I deliberately didn't change",
+        ],
+        body: "For every PR I reproduced the bug on master, wrote a test that fails there, then made the smallest fix that passes it. The tests stub the model provider, so they run without network access or API keys. The merged PRs are +25 to +34 lines each, tests included. Each description states what was wrong with the exact error, the change, what I deliberately didn't change, and the verification: the new test fails on master and passes on the branch, and the rest of the suite fails the same way on both.",
+        highlights: [
+          {
+            type: "list",
+            title: "Merged",
+            items: [
+              "LLM Council: reset the members before ranking, so no member sees its own answer",
+              "AutoAgentBuilder: force the build_agents tool call instead of letting the model answer in prose",
+              "LLM Council: send the default Gemini member to the Gemini API, which failed for anyone with only an API key",
+              "random_models_on: swap the shut-down models it picks from for their providers' named replacements",
+              "LLM Council and SequentialWorkflow: move the Claude defaults off the retiring claude-sonnet-4-5",
+            ],
+          },
+          {
+            type: "list",
+            title: "Open",
+            items: [
+              "A CI workflow that benchmarks every PR against master and fails on a regression",
+              "HeavySwarm: raise a TimeoutError instead of hanging",
+              "A2AServer: return JSON-RPC errors instead of a 500 on a malformed request",
+              "Agent loop: resend a reply cut off at the output limit instead of running its partial tool calls",
+            ],
+          },
+        ],
+        diagramState: {
+          show: ["bug", "each", "repro", "test", "fix", "pr", "bug-repro", "repro-test", "test-fix", "fix-pr"],
+          highlight: ["each"],
+          flow: ["bug-repro", "repro-test", "test-fix", "fix-pr"],
+        },
+      },
+      {
+        id: "result",
+        heading: "Result",
+        lead: "Five fixes merged into the framework, and ten more PRs open, including a benchmark regression check for CI.",
+        points: [
+          "LLM Council's peer ranking is anonymous again",
+          "LLM Council works with only a Gemini API key",
+          "The benchmark workflow passed on the upstream repo",
+        ],
+        body: "Five fixes merged into the framework: LLM Council's peer ranking is anonymous again, its default council works for anyone with only a Gemini API key, AutoAgentBuilder always gets its tool call, and the default and random models point at models that still exist. Ten more PRs are open, the largest a CI workflow that runs the benchmarks on every PR against master and fails when a Swarms number regresses; it passed its first run on the upstream repo.",
+        highlights: [
+          {
+            type: "metrics",
+            items: [
+              { value: "5", label: "PRs merged" },
+              { value: "15", label: "PRs opened" },
+            ],
+          },
+          { type: "chip", text: "Every PR adds a test that fails on master" },
+        ],
+        diagramState: {
+          show: [
+            "bug",
+            "each",
+            "repro",
+            "test",
+            "fix",
+            "pr",
+            "merged",
+            "open",
+            "bug-repro",
+            "repro-test",
+            "test-fix",
+            "fix-pr",
+            "pr-merged",
+            "pr-open",
+          ],
+          highlight: ["merged"],
+          flow: ["pr-merged", "pr-open"],
+        },
+      },
+      {
+        id: "learned",
+        heading: "Learned",
+        lead: "In a busy open-source repo, the PR description is the review: the evidence has to be there before anyone asks.",
+        points: [
+          "A test that fails on master is the strongest proof",
+          "Small, focused PRs get merged",
+        ],
+        body: "In a busy open-source repo, the PR description is the review: the evidence has to be there before anyone asks. A test that fails on master is the strongest proof a bug is real, and small, focused PRs are the ones that get merged.",
+        needsReview: true,
+        diagramState: {
+          show: [
+            "bug",
+            "each",
+            "repro",
+            "test",
+            "fix",
+            "pr",
+            "merged",
+            "open",
+            "bug-repro",
+            "repro-test",
+            "test-fix",
+            "fix-pr",
+            "pr-merged",
+            "pr-open",
+          ],
+          highlight: ["pr"],
+          dim: ["bug", "open"],
+        },
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------- PROJECT 02
+  {
+    slug: "vacate",
+    section: "project",
+    order: 2,
     title: "Vacate: an AI move-out agent",
     org: "Personal Agents Hackathon",
     category: "San Francisco · Oct 2026 · Team of 3",
@@ -1276,11 +1461,11 @@ export const stories: Story[] = [
     ],
   },
 
-  // ---------------------------------------------------------------- PROJECT 02
+  // ---------------------------------------------------------------- PROJECT 03
   {
     slug: "hollow-manor",
     section: "project",
-    order: 2,
+    order: 3,
     title: "Hollow Manor: AI agents escape a haunted house",
     org: "Haunted Hacks: Realtime AI Edition",
     category: "Oct 31, 2026 · Built in 5 hours · Team of 2",
@@ -1480,11 +1665,11 @@ export const stories: Story[] = [
     ],
   },
 
-  // ---------------------------------------------------------------- PROJECT 03
+  // ---------------------------------------------------------------- PROJECT 04
   {
     slug: "appeal-agent",
     section: "project",
-    order: 3,
+    order: 4,
     title: "AI Health Insurance Appeal Agent",
     pitch:
       "Turns a denied health-insurance claim into a plan-cited appeal for human review, measured with 40 labeled cases, a held-out set and a calibrated LLM judge.",
@@ -1716,11 +1901,11 @@ export const stories: Story[] = [
     ],
   },
 
-  // ---------------------------------------------------------------- PROJECT 04
+  // ---------------------------------------------------------------- PROJECT 05
   {
     slug: "incident-investigator",
     section: "project",
-    order: 4,
+    order: 5,
     title: "AI Incident Investigator",
     pitch:
       "An agent that correlates logs, metrics, traces, and dependencies to find the root cause, with human-approved fixes.",

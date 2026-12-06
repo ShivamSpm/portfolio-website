@@ -19,6 +19,7 @@ export const storySlugs = [
   "faster-api",
   "missing-errors",
   "hackathon-3rd-place",
+  "swarms",
   "vacate",
   "hollow-manor",
   "appeal-agent",

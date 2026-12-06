@@ -311,7 +311,18 @@ Below, **[CONFIRM]** marks drafted wording Shivam must approve, and **TODO(shiva
   4. **Result:** "3rd place." Visual: `<PhotoStrip>` with hackathon photos (TODO(shivam): add photos to `public/images/hackathon/`). Until photos exist, show a large "3rd" medal-style number.
   5. **Learned:** "Ask questions before writing code. Keep the conversation open and ask the agent to challenge your understanding. Review important code yourself. Use a second model as a code-review step."
 
-#### PROJECT 01: `vacate`, "Vacate: an AI move-out agent"
+#### PROJECT 01: `swarms`, "Swarms: 5 fixes merged into an open-source agent framework"
+
+- **Source of truth:** Shivam's PRs on https://github.com/kyegomez/swarms (Apache-2.0, 7k+ stars) and his Claude Code sessions in the swarms folder. Placed first in Projects because it's open-source work merged into a widely used framework.
+- **Org / category:** Swarms · open source; Nov 2026 · outside contributor. **Metric:** 5 PRs merged (15 opened). No badge.
+- **Stack:** Python, LiteLLM, pytest, GitHub Actions.
+- **Links:** merged PRs and all PRs (GitHub PR searches by author).
+- **Merged:** #3562 LLMCouncil reset before ranking (members could see their own answer); #3491 AutoAgentBuilder forces the build_agents tool call; #3416 default Gemini councillor to the Gemini API; #3430 random_models_on models (8 of 12 shut down); #3426 Claude defaults off claude-sonnet-4-5. Merged PRs are +25 to +34 lines including tests.
+- **Open (10):** includes #3453 benchmark regression CI (passed on upstream), #3397 HeavySwarm timeouts, #3394 A2AServer JSON-RPC errors, #3504 cut-off recovery in the agent loop.
+- **Diagram (flow):** Bug on master → (Every PR: Reproduce → Failing test → Smallest fix) → PR with evidence → 5 merged / 10 open.
+- **Learned [CONFIRM]:** "In a busy open-source repo, the PR description is the review: the evidence has to be there before anyone asks."
+
+#### PROJECT 02: `vacate`, "Vacate: an AI move-out agent"
 
 - **Badges:** hackathon, live. **Org:** Built at the Personal Agents Hackathon, San Francisco, Oct 2026 **[CONFIRM: solo or team? your role?]**.
 - **Stack:** TypeScript, Next.js, React, Tailwind, Supabase (Auth, Postgres, Storage), OpenRouter, Zod, MCP, A2A, Telegram Bot API, Bland, Vercel, Vitest.
@@ -331,7 +342,7 @@ Below, **[CONFIRM]** marks drafted wording Shivam must approve, and **TODO(shiva
   4. **Result:** "Live: accounts, lease-to-checklist, photo-to-listing, and Telegram selling with agent negotiation. The same tools are exposed over MCP and A2A so other agents can act for the renter." Also: "Engineering details: exactly-once external actions via an atomic claim, one active buyer per item via a partial unique index, row-level security everywhere, a per-instance spend cap, and prompt-injection defenses."
   5. **Learned [CONFIRM]:** "Let the model propose and the code decide. Guardrails belong in code you can test."
 
-#### PROJECT 02: `hollow-manor`, "Hollow Manor: AI agents escape a haunted house"
+#### PROJECT 03: `hollow-manor`, "Hollow Manor: AI agents escape a haunted house"
 
 - **Badge:** hackathon. **Org:** Haunted Hacks: Realtime AI Edition · Oct 31, 2026 · built in 5 hours · team of 2. Shivam owned the backend (engine, actor, orchestrator).
 - **Stack:** TypeScript, Bun, React, Vite, Tailwind, Motion, Agent Relay, Durable Actors, Claude Code, Codex CLI, ElevenLabs, OpenAI speech-to-text.
@@ -352,7 +363,7 @@ Below, **[CONFIRM]** marks drafted wording Shivam must approve, and **TODO(shiva
      - "Server killed mid-run: resumed at the same state, no actions lost or duplicated."
   5. **Learned [CONFIRM]:** "Agents propose, a deterministic engine decides. That's what makes multi-agent systems reliable and replayable."
 
-#### PROJECT 03: `appeal-agent`, "AI Health Insurance Appeal Agent"
+#### PROJECT 04: `appeal-agent`, "AI Health Insurance Appeal Agent"
 
 - **Status:** complete (Dec 2026). No badge. Source of truth for the content: the project README at https://github.com/ShivamSpm/ai-health-insurance-appeal-agent.
 - **Stack:** Python, FastAPI, Pydantic, TypeScript, Next.js, DeepSeek V4, Crusoe, MCP, SQLite.
@@ -361,7 +372,7 @@ Below, **[CONFIRM]** marks drafted wording Shivam must approve, and **TODO(shiva
 - **Result:** from the README: false contradiction flags 99% → 2%, clause precision 19% → 60%, denial basis 87% → 98%, letters with no invented facts 27/37 → 35/37; held-out 96% denial basis, 65% clause precision, 15/15 no invented facts; ~$0.06 a case on V4 Pro, $0.014 on V4.1 Flash. (The earlier 72% → 93% and −45% figures were placeholders and are retired.)
 - **Learned [CONFIRM]:** "Fix categories of failures, not individual cases, and judge the result on cases you never tuned on."
 
-#### PROJECT 04: `incident-investigator`, "AI Incident Investigator"
+#### PROJECT 05: `incident-investigator`, "AI Incident Investigator"
 
 - **Badge:** in-progress.
 - **Stack:** Python, TypeScript, React, FastAPI, Hermes Agent, MCP, OpenTelemetry, Docker.
