@@ -40,8 +40,11 @@ export function StoryDialog({ children }: { children: React.ReactNode }) {
       }}
     >
       <Dialog.Portal>
-        {/* Overlay doubles as the scroll container so tall content can scroll on short screens. */}
-        <Dialog.Overlay className="fixed inset-0 z-50 grid overflow-y-auto bg-bg/70 backdrop-blur-[8px] md:place-items-center md:p-6">
+        {/* Overlay doubles as the scroll container so tall content can scroll on short screens.
+            The panel centers itself with auto margins rather than place-items-center: a
+            centered box taller than the window would spill above the top, out of scroll reach.
+            Phones use a plain block: a fixed-height grid wouldn't let the sheet grow past one screen. */}
+        <Dialog.Overlay className="fixed inset-0 z-50 overflow-y-auto bg-bg/70 backdrop-blur-[8px] md:grid md:justify-items-center md:p-6">
           <Dialog.Content
             asChild
             aria-describedby={undefined}
@@ -57,7 +60,9 @@ export function StoryDialog({ children }: { children: React.ReactNode }) {
               initial={{ opacity: 0, y: 24, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={reduced ? instant : { duration: 0.45, ease }}
-              className="relative flex min-h-dvh w-full flex-col bg-surface outline-none md:min-h-0 md:max-w-[1120px] md:rounded-[18px] md:border md:border-line"
+              // Desktop: one fixed height per window, so the panel fits the screen and doesn't
+              // grow or shrink between steps. Below 600px tall, the overlay scrolls instead.
+              className="relative flex min-h-dvh w-full flex-col bg-surface outline-none md:my-auto md:h-[min(calc(100dvh-3rem),880px)] md:min-h-[600px] md:max-w-[1120px] md:rounded-[18px] md:border md:border-line"
             >
               {children}
             </m.div>

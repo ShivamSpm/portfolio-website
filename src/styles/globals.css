@@ -63,6 +63,8 @@
   --text-hero--letter-spacing: -0.03em;
   --text-story-title: clamp(32px, 4vw, 52px);
   --text-story-title--line-height: 1.05;
+  --text-story-title-dialog: clamp(28px, 2.6vw, 38px);
+  --text-story-title-dialog--line-height: 1.1;
   --text-body: clamp(17px, 1.2vw, 19px);
   --text-body--line-height: 1.6;
   --text-label: 12px;
