@@ -311,16 +311,16 @@ Below, **[CONFIRM]** marks drafted wording Shivam must approve, and **TODO(shiva
   4. **Result:** "3rd place." Visual: `<PhotoStrip>` with hackathon photos (TODO(shivam): add photos to `public/images/hackathon/`). Until photos exist, show a large "3rd" medal-style number.
   5. **Learned:** "Ask questions before writing code. Keep the conversation open and ask the agent to challenge your understanding. Review important code yourself. Use a second model as a code-review step."
 
-#### PROJECT 01: `swarms`, "Swarms: 5 fixes merged into an open-source agent framework"
+#### PROJECT 01: `swarms`, "Swarms: 16 PRs to a 7k+ star agent framework, 5 merged"
 
 - **Source of truth:** Shivam's PRs on https://github.com/kyegomez/swarms (Apache-2.0, 7k+ stars) and his Claude Code sessions in the swarms folder. Placed first in Projects because it's open-source work merged into a widely used framework.
-- **Org / category:** Swarms · open source; Nov 2026 · outside contributor. **Metric:** 5 PRs merged (15 opened). No badge.
+- **Org / category:** Swarms · open source; Nov 2026 · outside contributor. **Metric:** 16 PRs opened, 5 merged. No badge.
 - **Stack:** Python, LiteLLM, pytest, GitHub Actions.
 - **Links:** merged PRs and all PRs (GitHub PR searches by author).
 - **Merged:** #3562 LLMCouncil reset before ranking (members could see their own answer); #3491 AutoAgentBuilder forces the build_agents tool call; #3416 default Gemini councillor to the Gemini API; #3430 random_models_on models (8 of 12 shut down); #3426 Claude defaults off claude-sonnet-4-5. Merged PRs are +25 to +34 lines including tests.
-- **Open (10):** includes #3453 benchmark regression CI (passed on upstream), #3397 HeavySwarm timeouts, #3394 A2AServer JSON-RPC errors, #3504 cut-off recovery in the agent loop.
+- **Open (11):** includes #3453 benchmark regression CI (passed on upstream), #3397 HeavySwarm timeouts, #3394 A2AServer JSON-RPC errors, #3504 cut-off recovery in the agent loop.
 - **HeavySwarm performance (approved by Shivam to include):** traced the founder's slow-run issue #3341 and posted findings; worker rules in the prompts (no respond_to_user, findings in subtask_done). Production-like test (Docker, real tools, GPT-5.4, 3 runs before / 3 after): 534–658 s → 290–307 s, mean cost $7.44 → $4.63 a run, reports equally complete (22/22 topics). Not in a PR yet.
-- **Diagram (flow):** Bug on master → (Every PR: Reproduce → Failing test → Smallest fix) → PR with evidence → 5 merged / 10 open.
+- **Diagram (flow):** Bug on master → (Every PR: Reproduce → Failing test → Smallest fix) → PR with evidence → 5 merged / 11 open.
 - **Learned [CONFIRM]:** "In a busy open-source repo, the PR description is the review: the evidence has to be there before anyone asks."
 
 #### PROJECT 02: `vacate`, "Vacate: an AI move-out agent"

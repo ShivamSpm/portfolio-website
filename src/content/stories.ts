@@ -1054,14 +1054,14 @@ export const stories: Story[] = [
     slug: "swarms",
     section: "project",
     order: 1,
-    title: "Swarms: 5 fixes merged into an open-source agent framework",
-    titleAccent: "5 fixes merged",
+    title: "Swarms: 16 PRs to a 7k+ star agent framework, 5 merged",
+    titleAccent: "16 PRs",
     org: "Swarms · open source",
     category: "Nov 2026 · Outside contributor",
-    role: "Found, reproduced and fixed bugs; 15 PRs opened, 5 merged",
-    metric: { value: "5", label: "PRs merged" },
+    role: "Found, reproduced and fixed bugs; 16 PRs opened, 5 merged",
+    metric: { value: "16", label: "PRs opened, 5 merged" },
     pitch:
-      "Five fixes merged into a 7k+ star Python framework for multi-agent systems, including an LLM council whose members could recognize their own answer in an anonymous ranking.",
+      "Bug fixes and performance work for an open-source Python framework for multi-agent systems, from an LLM council whose members could recognize their own answer in an anonymous ranking to halving HeavySwarm's run time in a production-like test.",
     stack: ["Python", "LiteLLM", "pytest", "GitHub Actions"],
     links: [
       {
@@ -1082,7 +1082,7 @@ export const stories: Story[] = [
         { id: "fix", label: "Smallest fix", sublabel: "+25 to +34 lines" },
         { id: "pr", label: "PR with evidence", sublabel: "before / after, what's not changed" },
         { id: "merged", label: "5 merged", sublabel: "LLM Council, AutoAgentBuilder, models" },
-        { id: "open", label: "10 open", sublabel: "benchmark CI, timeouts, A2A errors" },
+        { id: "open", label: "11 open", sublabel: "benchmark CI, timeouts, A2A errors" },
       ],
       edges: [
         { id: "bug-repro", from: "bug", to: "repro" },
@@ -1171,19 +1171,19 @@ export const stories: Story[] = [
       {
         id: "result",
         heading: "Result",
-        lead: "Five fixes merged into the framework, ten more PRs open, and HeavySwarm's run time roughly halved in a production-like test.",
+        lead: "Five fixes merged into the framework, eleven more PRs open, and HeavySwarm's run time roughly halved in a production-like test.",
         points: [
           "LLM Council's peer ranking is anonymous again",
           "HeavySwarm: 534–658 s → 290–307 s a run, mean cost $7.44 → $4.63",
           "The benchmark workflow passed on the upstream repo",
         ],
-        body: "Five fixes merged into the framework: LLM Council's peer ranking is anonymous again, its default council works for anyone with only a Gemini API key, AutoAgentBuilder always gets its tool call, and the default and random models point at models that still exist. Ten more PRs are open, the largest a CI workflow that runs the benchmarks on every PR against master and fails when a Swarms number regresses; it passed its first run on the upstream repo. In a production-like test of HeavySwarm (Docker, real tools, GPT-5.4, 3 runs before and 3 after), the worker rules cut run time from 534–658 s to 290–307 s and mean cost from $7.44 to $4.63 a run, with equally complete reports. That change isn't in a PR yet.",
+        body: "Five fixes merged into the framework: LLM Council's peer ranking is anonymous again, its default council works for anyone with only a Gemini API key, AutoAgentBuilder always gets its tool call, and the default and random models point at models that still exist. Eleven more PRs are open, the largest a CI workflow that runs the benchmarks on every PR against master and fails when a Swarms number regresses; it passed its first run on the upstream repo. In a production-like test of HeavySwarm (Docker, real tools, GPT-5.4, 3 runs before and 3 after), the worker rules cut run time from 534–658 s to 290–307 s and mean cost from $7.44 to $4.63 a run, with equally complete reports. That change isn't in a PR yet.",
         highlights: [
           {
             type: "metrics",
             items: [
               { value: "5", label: "PRs merged" },
-              { value: "15", label: "PRs opened" },
+              { value: "16", label: "PRs opened" },
             ],
           },
           { type: "chip", text: "Every PR adds a test that fails on master" },
