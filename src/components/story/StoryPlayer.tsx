@@ -42,6 +42,7 @@ export function StoryPlayer({
   const reduced = useReducedMotion();
   const steps = visibleSteps(story);
   const rootRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
   const holdTimer = useRef<number | undefined>(undefined);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
 
@@ -81,6 +82,11 @@ export function StoryPlayer({
       setDetailsOpen(false);
     };
   }, []);
+
+  // A long step may have been scrolled in the pop-up's text column; start each step at the top.
+  useEffect(() => {
+    textRef.current?.scrollTo({ top: 0 });
+  }, [index]);
 
   useEffect(() => {
     const onVisibility = () => setTabHidden(document.visibilityState === "hidden");
@@ -183,8 +189,11 @@ export function StoryPlayer({
     .filter(Boolean)
     .join(" · ");
   const title = <AccentTitle text={story.title} accent={story.titleAccent} />;
-  const titleClass =
-    "mt-2 font-display text-story-title tracking-[-0.02em] text-ink [text-wrap:balance]";
+  const dialog = mode === "dialog";
+  // The pop-up uses a smaller title so the diagram keeps its room; the full page keeps the big one.
+  const titleClass = `mt-2 font-display ${
+    dialog ? "text-story-title-dialog" : "text-story-title"
+  } tracking-[-0.02em] text-ink [text-wrap:balance]`;
 
   const nextStoryClass =
     "label-mono inline-flex min-h-11 items-center rounded-full bg-accent px-4 text-bg transition-colors hover:bg-ink";
@@ -204,7 +213,7 @@ export function StoryPlayer({
     <div
       ref={rootRef}
       className={`flex flex-1 flex-col ${
-        mode === "page" ? "rounded-[18px] border border-line bg-surface" : ""
+        mode === "page" ? "rounded-[18px] border border-line bg-surface" : "md:min-h-0"
       }`}
       onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
       onPointerLeave={(e) => e.pointerType === "mouse" && setHovered(false)}
@@ -262,24 +271,35 @@ export function StoryPlayer({
         )}
       </header>
 
-      <div className="grid flex-1 gap-6 px-5 py-6 md:grid-cols-[3fr_2fr] md:gap-10 md:px-8 md:py-8">
+      {/* In the pop-up the grid takes the height left between header and footer: the
+          diagram fits that space and a long step scrolls inside the text column. */}
+      <div
+        className={`grid flex-1 gap-6 px-5 py-6 md:grid-cols-[3fr_2fr] md:gap-10 md:px-8 ${
+          dialog ? "md:min-h-0 md:grid-rows-[minmax(0,1fr)] md:py-6" : "md:py-8"
+        }`}
+      >
         <div
-          className="bg-dot-grid relative min-h-[45vh] touch-pan-y rounded-[14px] bg-surface-2 md:h-auto md:min-h-[420px]"
+          className={`bg-dot-grid relative min-h-[45vh] touch-pan-y rounded-[14px] bg-surface-2 md:h-auto ${
+            dialog ? "md:min-h-0" : "md:min-h-[420px]"
+          }`}
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}
           onPointerCancel={() => (swipeStart.current = null)}
         >
           <DiagramCanvas story={story} stepId={step.id} />
         </div>
-        <div className="min-w-0">
+        <div
+          ref={textRef}
+          className={`min-w-0 ${dialog ? "md:-mr-3 md:min-h-0 md:overflow-y-auto md:pr-3" : ""}`}
+        >
           <StepPanel
             story={story}
             step={step}
             index={index}
             count={steps.length}
-            headingAs={mode === "dialog" ? "h3" : "h2"}
+            headingAs={dialog ? "h3" : "h2"}
             fullStory={
-              mode === "dialog" ? (
+              dialog ? (
                 <FullStoryDialog story={story} onOpenChange={setDetailsOpen} />
               ) : (
                 // On the full page the long version is printed below the player.

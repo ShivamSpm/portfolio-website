@@ -91,7 +91,7 @@ export function FlowChart({
       role={full ? "img" : undefined}
       aria-label={full ? ariaLabel : undefined}
       aria-hidden={full ? undefined : true}
-      className={`h-auto w-full ${className ?? ""}`}
+      className={`h-auto min-h-0 w-full ${className ?? ""}`}
     >
       {/* Group bands behind everything. */}
       {spec.groups?.map((g) => {

@@ -80,7 +80,7 @@ function Chart({
       viewBox={`0 0 ${w} ${h}`}
       role="img"
       aria-label={`${spec.alt} ${storyUi.diagramStepLabel}: ${storyUi.stepLabels[stepId]}.`}
-      className={`h-auto w-full ${className}`}
+      className={`h-auto min-h-0 w-full ${className}`}
     >
       {spec.stages.map((stage, i) => {
         const s = stageState(stepId, i, last);
