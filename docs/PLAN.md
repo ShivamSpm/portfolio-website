@@ -323,7 +323,7 @@ Below, **[CONFIRM]** marks drafted wording Shivam must approve, and **TODO(shiva
 - **Diagram (flow):** Bug on master → (Every PR: Reproduce → Failing test → Smallest fix) → PR with evidence → 5 merged / 11 open.
 - **Learned [CONFIRM]:** "In a busy open-source repo, the PR description is the review: the evidence has to be there before anyone asks."
 
-#### PROJECT 02: `vacate`, "Vacate: an AI move-out agent"
+#### PROJECT 04: `vacate`, "Vacate: an AI move-out agent"
 
 - **Badges:** hackathon, live. **Org:** Built at the Personal Agents Hackathon, San Francisco, Oct 2026 **[CONFIRM: solo or team? your role?]**.
 - **Stack:** TypeScript, Next.js, React, Tailwind, Supabase (Auth, Postgres, Storage), OpenRouter, Zod, MCP, A2A, Telegram Bot API, Bland, Vercel, Vitest.
@@ -364,7 +364,7 @@ Below, **[CONFIRM]** marks drafted wording Shivam must approve, and **TODO(shiva
      - "Server killed mid-run: resumed at the same state, no actions lost or duplicated."
   5. **Learned [CONFIRM]:** "Agents propose, a deterministic engine decides. That's what makes multi-agent systems reliable and replayable."
 
-#### PROJECT 04: `appeal-agent`, "AI Health Insurance Appeal Agent"
+#### PROJECT 02: `appeal-agent`, "AI Health Insurance Appeal Agent"
 
 - **Status:** complete (Dec 2026). No badge. Source of truth for the content: the project README at https://github.com/ShivamSpm/ai-health-insurance-appeal-agent.
 - **Stack:** Python, FastAPI, Pydantic, TypeScript, Next.js, DeepSeek V4, Crusoe, MCP, SQLite.

@@ -1243,11 +1243,11 @@ export const stories: Story[] = [
     ],
   },
 
-  // ---------------------------------------------------------------- PROJECT 02
+  // ---------------------------------------------------------------- PROJECT 04
   {
     slug: "vacate",
     section: "project",
-    order: 2,
+    order: 4,
     title: "Vacate: an AI move-out agent",
     org: "Personal Agents Hackathon",
     category: "San Francisco · Oct 2026 · Team of 3",
@@ -1674,11 +1674,11 @@ export const stories: Story[] = [
     ],
   },
 
-  // ---------------------------------------------------------------- PROJECT 04
+  // ---------------------------------------------------------------- PROJECT 02
   {
     slug: "appeal-agent",
     section: "project",
-    order: 4,
+    order: 2,
     title: "AI Health Insurance Appeal Agent",
     pitch:
       "Turns a denied health-insurance claim into a plan-cited appeal for human review, measured with 40 labeled cases, a held-out set and a calibrated LLM judge.",
