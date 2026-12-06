@@ -354,17 +354,12 @@ Below, **[CONFIRM]** marks drafted wording Shivam must approve, and **TODO(shiva
 
 #### PROJECT 03: `appeal-agent`, "AI Health Insurance Appeal Agent"
 
-- **Badge:** in-progress.
-- **Stack:** Python, TypeScript, Next.js, FastAPI, Hermes Agent, Crusoe.
+- **Status:** complete (Dec 2026). No badge. Source of truth for the content: the project README at https://github.com/ShivamSpm/ai-health-insurance-appeal-agent.
+- **Stack:** Python, FastAPI, Pydantic, TypeScript, Next.js, DeepSeek V4, Crusoe, MCP, SQLite.
 - **Links:** Code: https://github.com/ShivamSpm/ai-health-insurance-appeal-agent
-- **Pitch:** "Drafts policy-cited insurance appeals from denial letters, for human review."
-- **Diagram (flow):** Denial letter + Plan document → Classify denial reason → Find governing plan clause → List missing evidence → Compute appeal deadline → Draft appeal (every claim cites the plan) → Human review. Side node: "40-case eval suite" feeding back into the agent. Footnote: "Synthetic data from a fictional insurer, no real patient data."
-- **Steps:**
-  1. **Situation:** "Appealing a denied health-insurance claim means decoding a denial letter, digging through a plan document, and hitting a deadline."
-  2. **Challenge:** "Every claim in an appeal has to be correct and traceable to the plan. A confident but wrong draft is worse than none."
-  3. **What I did:** "Built an agent that explains the denial, finds the governing clause, lists missing evidence, computes the deadline, and drafts a plan-cited appeal. It never sends anything; a human reviews and edits. Built a 40-case eval suite to measure it."
-  4. **Result:** "Evals raised denial-classification accuracy from 72% to 93% and cut cost per case by 45%." Visual: a bar from 72 animating to 93, and a −45% chip.
-  5. **Learned [CONFIRM]:** "Evals first. You can't improve an agent you can't measure."
+- **Diagram (flow):** Denial letter + Member note + Plan document → Agent loop (Tools, Skills, LLM, Submit checks) → Findings + letter → Human review. The loop is traced; traces feed the evals (40 dev + 16 held-out cases, LLM judge). Footnote: "Synthetic data from a fictional insurer, no real patient data."
+- **Result:** from the README: false contradiction flags 99% → 2%, clause precision 19% → 60%, denial basis 87% → 98%, letters with no invented facts 27/37 → 35/37; held-out 96% denial basis, 65% clause precision, 15/15 no invented facts; ~$0.06 a case on V4 Pro, $0.014 on V4.1 Flash. (The earlier 72% → 93% and −45% figures were placeholders and are retired.)
+- **Learned [CONFIRM]:** "Fix categories of failures, not individual cases, and judge the result on cases you never tuned on."
 
 #### PROJECT 04: `incident-investigator`, "AI Incident Investigator"
 

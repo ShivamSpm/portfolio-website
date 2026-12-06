@@ -60,7 +60,7 @@ export const skillGroups: SkillGroup[] = [
         name: "AI agents",
         usedIn: ["ai-agents", "vacate", "hollow-manor", "appeal-agent", "incident-investigator"],
       },
-      { name: "MCP", usedIn: ["ai-agents", "vacate", "incident-investigator"] },
+      { name: "MCP", usedIn: ["ai-agents", "vacate", "appeal-agent", "incident-investigator"] },
       { name: "A2A", usedIn: ["vacate"] },
       { name: "evals", usedIn: ["ai-agents", "appeal-agent", "incident-investigator"] },
       { name: "tracing", usedIn: ["ai-agents"] },
