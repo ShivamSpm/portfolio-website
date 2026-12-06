@@ -377,16 +377,21 @@ Below, **[CONFIRM]** marks drafted wording Shivam must approve, and **TODO(shiva
 
 ### 6.5 Experience timeline (`src/content/experience.ts`)
 
-- **Software Engineer, Mindex** · Oct 2023 – Jul 2026. Show no location.
-  - Led a team of 3 developers, working with clients on end-to-end enhancements across 3 event-driven microservices (C#, Angular, AWS Lambda, CloudFormation).
-  - Built a dashboard web app (Python, React, TypeScript, SQL, AWS) that saves stakeholders 10+ hours of analysis every week.
-  - Turned ambiguous customer requirements into Python and SQL automation, reducing manual effort by 50%.
-  - Links to stories: AI agents, the 80% faster API, the missing errors.
+- **Software Engineer, Mindex** · Oct 2023 – Jul 2026. Show no location. Highlights are the Dec 2026 resume bullets.
+  - Developed AI agents that turn feature requests into Azure DevOps plans and draft code changes, with tracing and a 60-case eval set, reducing development time by 60%.
+  - Built AI agent workflows using GitHub Copilot and MCP, including multi-agent code review and automating task creation, cutting review time by 55%.
+  - Led a team of 3 developers and collaborated with clients to deliver end-to-end enhancements across 3 event-driven microservices using C#, Angular, AWS Lambda, and CloudFormation.
+  - Designed and built an analytics dashboard for medical-equipment data using Python, React, TypeScript, SQL, and AWS (Lambda, API Gateway, and RDS), saving stakeholders 10+ hrs/week of analysis.
+  - Replaced Entity Framework LINQ with SQL stored procedures and parallelized 3 database calls in C#, dropping production API response time from 22 min to 3 min.
+  - Owned the end-to-end implementation of production logging for a C# application in AWS CloudWatch and Datadog, fixing a gap that dropped 10% of error messages.
+  - Turned ambiguous client requirements into Python and SQL automation for validated updates across code config and 12 database tables, saving 15 hrs/week of manual work.
+  - Optimized language translation in JavaScript by batching API requests, cutting page load time from 3 sec to 400 ms.
+  - Links to stories: integrations, AI agents, the analytics dashboard, the faster API, the missing errors.
 - **Software Engineer Intern, Mindex** · Jan 2022 – Aug 2022
-  - Built a billing system (Python, React, TypeScript) that made payment processing 30% more efficient.
-  - Caught a major bug in code review that prevented updates to 1M+ database records (team of 11, Agile).
-  - Integrated AWS Cognito with C# and SQL, reducing invalid access attempts by 50%.
-  - Designed a serverless integration architecture (CloudFormation, Lambda, DynamoDB, SNS, SQS) that decoupled services and reduced critical failures by 20%.
+  - Shipped a billing system with Python, React, and TypeScript that automated 450 invoices/month.
+  - Collaborated with 11 developers using Agile principles, conducting code reviews that uncovered and rectified a major bug preventing updates to 1M+ database records.
+  - Integrated AWS Cognito authentication with C# and SQL, adding MFA and strict lockout rules.
+  - Architected an event-driven AWS integration (Lambda, SNS, SQS) that isolated downstream outages, reducing failed user updates.
 - **MS Computer Science, Rochester Institute of Technology** · Aug 2020 – Aug 2023 · GPA 3.79/4.0
 - **Awards and certifications:**
   - 3rd Place, AI-Native Talent Hunt Hackathon, SF Tech Week · Oct 2026 (links to the story)
