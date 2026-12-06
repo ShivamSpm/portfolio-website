@@ -319,6 +319,7 @@ Below, **[CONFIRM]** marks drafted wording Shivam must approve, and **TODO(shiva
 - **Links:** merged PRs and all PRs (GitHub PR searches by author).
 - **Merged:** #3562 LLMCouncil reset before ranking (members could see their own answer); #3491 AutoAgentBuilder forces the build_agents tool call; #3416 default Gemini councillor to the Gemini API; #3430 random_models_on models (8 of 12 shut down); #3426 Claude defaults off claude-sonnet-4-5. Merged PRs are +25 to +34 lines including tests.
 - **Open (10):** includes #3453 benchmark regression CI (passed on upstream), #3397 HeavySwarm timeouts, #3394 A2AServer JSON-RPC errors, #3504 cut-off recovery in the agent loop.
+- **HeavySwarm performance (approved by Shivam to include):** traced the founder's slow-run issue #3341 and posted findings; worker rules in the prompts (no respond_to_user, findings in subtask_done). Production-like test (Docker, real tools, GPT-5.4, 3 runs before / 3 after): 534–658 s → 290–307 s, mean cost $7.44 → $4.63 a run, reports equally complete (22/22 topics). Not in a PR yet.
 - **Diagram (flow):** Bug on master → (Every PR: Reproduce → Failing test → Smallest fix) → PR with evidence → 5 merged / 10 open.
 - **Learned [CONFIRM]:** "In a busy open-source repo, the PR description is the review: the evidence has to be there before anyone asks."
 

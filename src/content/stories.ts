@@ -1117,7 +1117,7 @@ export const stories: Story[] = [
           "AutoAgentBuilder never actually forced the tool call it depends on",
           "8 of 12 models random_models_on picks from had been shut down",
         ],
-        body: "The bugs worth fixing were the quiet ones: a multi-agent structure that runs, but does the wrong thing. LLM Council shuffles and relabels the members' answers so each can rank them without knowing which is its own, but every ranking request still carried that member's own answer from the first round. AutoAgentBuilder can only build agents from a build_agents tool call, yet it let the model answer in prose, and the build then failed. And 8 of the 12 models that random_models_on picks from no longer worked, so about two picks in three failed.",
+        body: "The bugs worth fixing were the quiet ones: a multi-agent structure that runs, but does the wrong thing. LLM Council shuffles and relabels the members' answers so each can rank them without knowing which is its own, but every ranking request still carried that member's own answer from the first round. AutoAgentBuilder can only build agents from a build_agents tool call, yet it let the model answer in prose, and the build then failed. And 8 of the 12 models that random_models_on picks from no longer worked, so about two picks in three failed. And one of the founder's own issues reported HeavySwarm hanging; my runs showed it finishing, just very slowly.",
         diagramState: { show: ["bug"], highlight: ["bug"] },
       },
       {
@@ -1129,7 +1129,7 @@ export const stories: Story[] = [
           "Kept each fix small: the merged PRs are +25 to +34 lines, tests included",
           "Descriptions show before and after, and what I deliberately didn't change",
         ],
-        body: "For every PR I reproduced the bug on master, wrote a test that fails there, then made the smallest fix that passes it. The tests stub the model provider, so they run without network access or API keys. The merged PRs are +25 to +34 lines each, tests included. Each description states what was wrong with the exact error, the change, what I deliberately didn't change, and the verification: the new test fails on master and passes on the branch, and the rest of the suite fails the same way on both.",
+        body: "For every PR I reproduced the bug on master, wrote a test that fails there, then made the smallest fix that passes it. The tests stub the model provider, so they run without network access or API keys. The merged PRs are +25 to +34 lines each, tests included. Each description states what was wrong with the exact error, the change, what I deliberately didn't change, and the verification: the new test fails on master and passes on the branch, and the rest of the suite fails the same way on both. For the founder's HeavySwarm issue, I traced the runs, posted my findings on the issue, then measured changes one at a time against a frozen set of questions. Workers were spending calls on a respond_to_user tool that no one reads, so I added worker rules to the prompts to record each step's findings in subtask_done instead.",
         highlights: [
           {
             type: "list",
@@ -1140,6 +1140,15 @@ export const stories: Story[] = [
               "LLM Council: send the default Gemini member to the Gemini API, which failed for anyone with only an API key",
               "random_models_on: swap the shut-down models it picks from for their providers' named replacements",
               "LLM Council and SequentialWorkflow: move the Claude defaults off the retiring claude-sonnet-4-5",
+            ],
+          },
+          {
+            type: "list",
+            title: "HeavySwarm performance",
+            items: [
+              "Traced the runs and posted my findings on the founder's issue",
+              "Measured one change at a time against a frozen set of questions",
+              "Worker rules in the prompts: stop calling respond_to_user, which no one reads, and record each step's findings in subtask_done",
             ],
           },
           {
@@ -1162,13 +1171,13 @@ export const stories: Story[] = [
       {
         id: "result",
         heading: "Result",
-        lead: "Five fixes merged into the framework, and ten more PRs open, including a benchmark regression check for CI.",
+        lead: "Five fixes merged into the framework, ten more PRs open, and HeavySwarm's run time roughly halved in a production-like test.",
         points: [
           "LLM Council's peer ranking is anonymous again",
-          "LLM Council works with only a Gemini API key",
+          "HeavySwarm: 534–658 s → 290–307 s a run, mean cost $7.44 → $4.63",
           "The benchmark workflow passed on the upstream repo",
         ],
-        body: "Five fixes merged into the framework: LLM Council's peer ranking is anonymous again, its default council works for anyone with only a Gemini API key, AutoAgentBuilder always gets its tool call, and the default and random models point at models that still exist. Ten more PRs are open, the largest a CI workflow that runs the benchmarks on every PR against master and fails when a Swarms number regresses; it passed its first run on the upstream repo.",
+        body: "Five fixes merged into the framework: LLM Council's peer ranking is anonymous again, its default council works for anyone with only a Gemini API key, AutoAgentBuilder always gets its tool call, and the default and random models point at models that still exist. Ten more PRs are open, the largest a CI workflow that runs the benchmarks on every PR against master and fails when a Swarms number regresses; it passed its first run on the upstream repo. In a production-like test of HeavySwarm (Docker, real tools, GPT-5.4, 3 runs before and 3 after), the worker rules cut run time from 534–658 s to 290–307 s and mean cost from $7.44 to $4.63 a run, with equally complete reports. That change isn't in a PR yet.",
         highlights: [
           {
             type: "metrics",
