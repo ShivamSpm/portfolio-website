@@ -311,7 +311,19 @@ Below, **[CONFIRM]** marks drafted wording Shivam must approve, and **TODO(shiva
   4. **Result:** "3rd place." Visual: `<PhotoStrip>` with hackathon photos (TODO(shivam): add photos to `public/images/hackathon/`). Until photos exist, show a large "3rd" medal-style number.
   5. **Learned:** "Ask questions before writing code. Keep the conversation open and ask the agent to challenge your understanding. Review important code yourself. Use a second model as a code-review step."
 
-#### PROJECT 01: `vacate`, "Vacate: an AI move-out agent"
+#### PROJECT 01: `swarms`, "Swarms: 5 fixes merged into an open-source agent framework"
+
+- **Source of truth:** Shivam's PRs on https://github.com/kyegomez/swarms (Apache-2.0, 7k+ stars) and his Claude Code sessions in the swarms folder. Placed first in Projects because it's open-source work merged into a widely used framework.
+- **Org / category:** Swarms · open source; Nov 2026 · outside contributor. **Metric:** 5 PRs merged (15 opened). No badge.
+- **Stack:** Python, LiteLLM, pytest, GitHub Actions.
+- **Links:** merged PRs and all PRs (GitHub PR searches by author).
+- **Merged:** #3562 LLMCouncil reset before ranking (members could see their own answer); #3491 AutoAgentBuilder forces the build_agents tool call; #3416 default Gemini councillor to the Gemini API; #3430 random_models_on models (8 of 12 shut down); #3426 Claude defaults off claude-sonnet-4-5. Merged PRs are +25 to +34 lines including tests.
+- **Open (10):** includes #3453 benchmark regression CI (passed on upstream), #3397 HeavySwarm timeouts, #3394 A2AServer JSON-RPC errors, #3504 cut-off recovery in the agent loop.
+- **HeavySwarm performance (approved by Shivam to include):** traced the founder's slow-run issue #3341 and posted findings; worker rules in the prompts (no respond_to_user, findings in subtask_done). Production-like test (Docker, real tools, GPT-5.4, 3 runs before / 3 after): 534–658 s → 290–307 s, mean cost $7.44 → $4.63 a run, reports equally complete (22/22 topics). Not in a PR yet.
+- **Diagram (flow):** Bug on master → (Every PR: Reproduce → Failing test → Smallest fix) → PR with evidence → 5 merged / 10 open.
+- **Learned [CONFIRM]:** "In a busy open-source repo, the PR description is the review: the evidence has to be there before anyone asks."
+
+#### PROJECT 02: `vacate`, "Vacate: an AI move-out agent"
 
 - **Badges:** hackathon, live. **Org:** Built at the Personal Agents Hackathon, San Francisco, Oct 2026 **[CONFIRM: solo or team? your role?]**.
 - **Stack:** TypeScript, Next.js, React, Tailwind, Supabase (Auth, Postgres, Storage), OpenRouter, Zod, MCP, A2A, Telegram Bot API, Bland, Vercel, Vitest.
@@ -331,7 +343,7 @@ Below, **[CONFIRM]** marks drafted wording Shivam must approve, and **TODO(shiva
   4. **Result:** "Live: accounts, lease-to-checklist, photo-to-listing, and Telegram selling with agent negotiation. The same tools are exposed over MCP and A2A so other agents can act for the renter." Also: "Engineering details: exactly-once external actions via an atomic claim, one active buyer per item via a partial unique index, row-level security everywhere, a per-instance spend cap, and prompt-injection defenses."
   5. **Learned [CONFIRM]:** "Let the model propose and the code decide. Guardrails belong in code you can test."
 
-#### PROJECT 02: `hollow-manor`, "Hollow Manor: AI agents escape a haunted house"
+#### PROJECT 03: `hollow-manor`, "Hollow Manor: AI agents escape a haunted house"
 
 - **Badge:** hackathon. **Org:** Haunted Hacks: Realtime AI Edition · Oct 31, 2026 · built in 5 hours · team of 2. Shivam owned the backend (engine, actor, orchestrator).
 - **Stack:** TypeScript, Bun, React, Vite, Tailwind, Motion, Agent Relay, Durable Actors, Claude Code, Codex CLI, ElevenLabs, OpenAI speech-to-text.
@@ -352,7 +364,7 @@ Below, **[CONFIRM]** marks drafted wording Shivam must approve, and **TODO(shiva
      - "Server killed mid-run: resumed at the same state, no actions lost or duplicated."
   5. **Learned [CONFIRM]:** "Agents propose, a deterministic engine decides. That's what makes multi-agent systems reliable and replayable."
 
-#### PROJECT 03: `appeal-agent`, "AI Health Insurance Appeal Agent"
+#### PROJECT 04: `appeal-agent`, "AI Health Insurance Appeal Agent"
 
 - **Status:** complete (Dec 2026). No badge. Source of truth for the content: the project README at https://github.com/ShivamSpm/ai-health-insurance-appeal-agent.
 - **Stack:** Python, FastAPI, Pydantic, TypeScript, Next.js, DeepSeek V4, Crusoe, MCP, SQLite.
@@ -361,7 +373,7 @@ Below, **[CONFIRM]** marks drafted wording Shivam must approve, and **TODO(shiva
 - **Result:** from the README: false contradiction flags 99% → 2%, clause precision 19% → 60%, denial basis 87% → 98%, letters with no invented facts 27/37 → 35/37; held-out 96% denial basis, 65% clause precision, 15/15 no invented facts; ~$0.06 a case on V4 Pro, $0.014 on V4.1 Flash. (The earlier 72% → 93% and −45% figures were placeholders and are retired.)
 - **Learned [CONFIRM]:** "Fix categories of failures, not individual cases, and judge the result on cases you never tuned on."
 
-#### PROJECT 04: `incident-investigator`, "AI Incident Investigator"
+#### PROJECT 05: `incident-investigator`, "AI Incident Investigator"
 
 - **Badge:** in-progress.
 - **Stack:** Python, TypeScript, React, FastAPI, Hermes Agent, MCP, OpenTelemetry, Docker.
@@ -377,16 +389,21 @@ Below, **[CONFIRM]** marks drafted wording Shivam must approve, and **TODO(shiva
 
 ### 6.5 Experience timeline (`src/content/experience.ts`)
 
-- **Software Engineer, Mindex** · Oct 2023 – Jul 2026. Show no location.
-  - Led a team of 3 developers, working with clients on end-to-end enhancements across 3 event-driven microservices (C#, Angular, AWS Lambda, CloudFormation).
-  - Built a dashboard web app (Python, React, TypeScript, SQL, AWS) that saves stakeholders 10+ hours of analysis every week.
-  - Turned ambiguous customer requirements into Python and SQL automation, reducing manual effort by 50%.
-  - Links to stories: AI agents, the 80% faster API, the missing errors.
+- **Software Engineer, Mindex** · Oct 2023 – Jul 2026. Show no location. Highlights are the Dec 2026 resume bullets.
+  - Developed AI agents that turn feature requests into Azure DevOps plans and draft code changes, with tracing and a 60-case eval set, reducing development time by 60%.
+  - Built AI agent workflows using GitHub Copilot and MCP, including multi-agent code review and automating task creation, cutting review time by 55%.
+  - Led a team of 3 developers and collaborated with clients to deliver end-to-end enhancements across 3 event-driven microservices using C#, Angular, AWS Lambda, and CloudFormation.
+  - Designed and built an analytics dashboard for medical-equipment data using Python, React, TypeScript, SQL, and AWS (Lambda, API Gateway, and RDS), saving stakeholders 10+ hrs/week of analysis.
+  - Replaced Entity Framework LINQ with SQL stored procedures and parallelized 3 database calls in C#, dropping production API response time from 22 min to 3 min.
+  - Owned the end-to-end implementation of production logging for a C# application in AWS CloudWatch and Datadog, fixing a gap that dropped 10% of error messages.
+  - Turned ambiguous client requirements into Python and SQL automation for validated updates across code config and 12 database tables, saving 15 hrs/week of manual work.
+  - Optimized language translation in JavaScript by batching API requests, cutting page load time from 3 sec to 400 ms.
+  - Links to stories: integrations, AI agents, the analytics dashboard, the faster API, the missing errors.
 - **Software Engineer Intern, Mindex** · Jan 2022 – Aug 2022
-  - Built a billing system (Python, React, TypeScript) that made payment processing 30% more efficient.
-  - Caught a major bug in code review that prevented updates to 1M+ database records (team of 11, Agile).
-  - Integrated AWS Cognito with C# and SQL, reducing invalid access attempts by 50%.
-  - Designed a serverless integration architecture (CloudFormation, Lambda, DynamoDB, SNS, SQS) that decoupled services and reduced critical failures by 20%.
+  - Shipped a billing system with Python, React, and TypeScript that automated 450 invoices/month.
+  - Collaborated with 11 developers using Agile principles, conducting code reviews that uncovered and rectified a major bug preventing updates to 1M+ database records.
+  - Integrated AWS Cognito authentication with C# and SQL, adding MFA and strict lockout rules.
+  - Architected an event-driven AWS integration (Lambda, SNS, SQS) that isolated downstream outages, reducing failed user updates.
 - **MS Computer Science, Rochester Institute of Technology** · Aug 2020 – Aug 2023 · GPA 3.79/4.0
 - **Awards and certifications:**
   - 3rd Place, AI-Native Talent Hunt Hackathon, SF Tech Week · Oct 2026 (links to the story)

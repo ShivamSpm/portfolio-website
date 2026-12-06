@@ -180,6 +180,46 @@ export const flowLayouts: Partial<Record<StorySlug, FlowLayouts>> = {
     },
   },
 
+  // The per-PR loop runs left to right inside its band; the PR drops below and splits
+  // into merged and open.
+  swarms: {
+    wide: {
+      w: 680,
+      h: 380,
+      nodes: {
+        bug: { x: 70, y: 100, w: 115 },
+        repro: { x: 210, y: 100, w: 115 },
+        test: { x: 340, y: 100, w: 115 },
+        fix: { x: 470, y: 100, w: 115 },
+        pr: { x: 420, y: 275, w: 130 },
+        merged: { x: 600, y: 220, w: 150 },
+        open: { x: 600, y: 330, w: 150 },
+      },
+      edges: {
+        "fix-pr": { route: "vhv" },
+        "pr-merged": { route: "hvh" },
+        "pr-open": { route: "hvh" },
+      },
+    },
+    narrow: {
+      w: 340,
+      h: 630,
+      nodes: {
+        bug: { x: 170, y: 40, w: 220 },
+        repro: { x: 170, y: 150, w: 220 },
+        test: { x: 170, y: 240, w: 220 },
+        fix: { x: 170, y: 330, w: 220 },
+        pr: { x: 170, y: 445, w: 240 },
+        merged: { x: 88, y: 565, w: 145 },
+        open: { x: 252, y: 565, w: 145 },
+      },
+      edges: {
+        "pr-merged": { route: "vhv" },
+        "pr-open": { route: "vhv" },
+      },
+    },
+  },
+
   "hollow-manor": {
     wide: {
       w: 680,
