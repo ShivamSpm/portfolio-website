@@ -19,7 +19,7 @@ export const hero = {
   headline: ["A full-stack engineer", "who builds with AI —", "and ships it."],
   accent: "AI —",
   subcopy:
-    "I'm Shivam, a software engineer with 3+ years of shipping products end to end: React and TypeScript interfaces, C# and Python services, and the SQL and AWS underneath. I also build AI agents, with tracing and evals to prove they work. Every story below opens into how it actually happened.",
+    "I'm Shivam, a software engineer with 3+ years of experience building full-stack products: React and TypeScript on the frontend, and C#, Python, SQL, and AWS on the backend. I also build AI agents, with tracing and evals to check their work. The stories below walk through the problem, what I did, and the result.",
   primaryCta: { label: "Read the stories", href: "#work" },
   resumeCta: "Resume (PDF)",
   // "How I build" schematic: labels only, no data.
@@ -67,7 +67,7 @@ export const sections = {
 
 export const about = {
   bio: {
-    text: "I'm a full-stack engineer in Mumbai. I've spent 3+ years shipping React and TypeScript products and AWS backends, and lately building AI agents that teams can trust, with tracing, evals, and humans in the loop. I like turning vague problems into working software quickly.",
+    text: "I'm a software engineer in Mumbai. I've spent 3+ years working across the stack, from React and TypeScript interfaces to C# and Python services, SQL databases, and AWS. Lately I've also been building AI agents that teams can trust, with tracing, evals, and humans in the loop. I like turning vague problems into working software quickly.",
     needsReview: true,
   },
   outsideTitle: "Outside of work",
@@ -150,7 +150,7 @@ export const storyUi = {
 // Search and link-preview text.
 export const seo = {
   description:
-    "Shivam Mahajan is a software engineer who ships full-stack products with React, TypeScript, C#, Python and AWS, and builds AI agents with tracing and evals.",
+    "Shivam Mahajan is a software engineer with 3+ years of experience building full-stack products with React, TypeScript, C#, Python, and AWS, plus AI agents.",
   ogAlt: "Shivam Mahajan, a full-stack engineer who builds with AI",
 };
 
