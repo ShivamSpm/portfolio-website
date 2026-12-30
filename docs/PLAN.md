@@ -204,7 +204,7 @@ siteUrl: "https://shivam-mahajan-portfolio.vercel.app"
 ### 6.2 Hero copy
 
 - **Headline**, in three lines for the mask reveal: "A full-stack engineer / who builds with *AI —* / and ships it." The italic accent goes on "AI —".
-- **Sub-copy:** "I'm Shivam. 3+ years building React and TypeScript products, AWS backends, and AI agents with tracing and evals. Every story below opens into how it actually happened."
+- **Sub-copy:** "I'm Shivam, a software engineer with 3+ years of shipping products end to end: React and TypeScript interfaces, C# and Python services, and the SQL and AWS underneath. I also build AI agents, with tracing and evals to prove they work. Every story below opens into how it actually happened."
 - **Schematic** (labels only, no fake data):
   - Interface (React · Next.js · TypeScript) → APIs (C# · FastAPI · Node) → AI agents (MCP · tools · evals)
   - Foundation bar: "AWS — Lambda · SNS/SQS · DynamoDB · CloudWatch"

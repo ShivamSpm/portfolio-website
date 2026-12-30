@@ -19,7 +19,7 @@ export const hero = {
   headline: ["A full-stack engineer", "who builds with AI —", "and ships it."],
   accent: "AI —",
   subcopy:
-    "I'm Shivam. 3+ years building React and TypeScript products, AWS backends, and AI agents with tracing and evals. Every story below opens into how it actually happened.",
+    "I'm Shivam, a software engineer with 3+ years of shipping products end to end: React and TypeScript interfaces, C# and Python services, and the SQL and AWS underneath. I also build AI agents, with tracing and evals to prove they work. Every story below opens into how it actually happened.",
   primaryCta: { label: "Read the stories", href: "#work" },
   resumeCta: "Resume (PDF)",
   // "How I build" schematic: labels only, no data.
@@ -150,7 +150,7 @@ export const storyUi = {
 // Search and link-preview text.
 export const seo = {
   description:
-    "Shivam Mahajan is a full-stack engineer who builds with AI: React and TypeScript products, AWS backends, and AI agents with tracing and evals.",
+    "Shivam Mahajan is a software engineer who ships full-stack products with React, TypeScript, C#, Python and AWS, and builds AI agents with tracing and evals.",
   ogAlt: "Shivam Mahajan, a full-stack engineer who builds with AI",
 };
 
