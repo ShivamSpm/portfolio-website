@@ -390,13 +390,13 @@ Below, **[CONFIRM]** marks drafted wording Shivam must approve, and **TODO(shiva
 ### 6.5 Experience timeline (`src/content/experience.ts`)
 
 - **Software Engineer, Mindex** · Oct 2023 – Jul 2026. Show no location. Highlights are the Dec 2026 resume bullets.
-  - Developed AI agents that turn feature requests into Azure DevOps plans and draft code changes, with tracing and a 60-case eval set, reducing development time by 60%.
-  - Built AI agent workflows using GitHub Copilot and MCP, including multi-agent code review and automating task creation, cutting review time by 55%.
-  - Led a team of 3 developers and collaborated with clients to deliver end-to-end enhancements across 3 event-driven microservices using C#, Angular, AWS Lambda, and CloudFormation.
-  - Designed and built an analytics dashboard for medical-equipment data using Python, React, TypeScript, SQL, and AWS (Lambda, API Gateway, and RDS), saving stakeholders 10+ hrs/week of analysis.
+  - Built an analytics dashboard for medical-equipment data using Python, React, TypeScript, SQL, and AWS (Lambda, API Gateway, and RDS), saving stakeholders 10+ hrs/week of analysis.
+  - Led a team of 3 developers and collaborated with clients to deliver features across event-driven microservices using C#, Angular, AWS Lambda, and CloudFormation.
+  - Developed AI agents that turn feature requests into Azure DevOps plans and draft code changes, with tracing and a 60-case Python eval set, reducing development time by 60%.
   - Replaced Entity Framework LINQ with SQL stored procedures and parallelized 3 database calls in C#, dropping production API response time from 22 min to 3 min.
-  - Owned the end-to-end implementation of production logging for a C# application in AWS CloudWatch and Datadog, fixing a gap that dropped 10% of error messages.
-  - Turned ambiguous client requirements into Python and SQL automation for validated updates across code config and 12 database tables, saving 15 hrs/week of manual work.
+  - Turned ambiguous client requirements into a Python and SQL tool that automates configuration updates across code and 12 database tables, saving 15 hrs/week.
+  - Designed AI agent workflows using GitHub Copilot and MCP for multi-agent code review and automated task creation, cutting review time by 55%.
+  - Owned end-to-end production logging with C#, AWS CloudWatch, and Datadog, fixing a gap that dropped 10% of error messages.
   - Optimized language translation in JavaScript by batching API requests, cutting page load time from 3 sec to 400 ms.
   - Links to stories: integrations, AI agents, the analytics dashboard, the faster API, the missing errors.
 - **Software Engineer Intern, Mindex** · Jan 2022 – Aug 2022

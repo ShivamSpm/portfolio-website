@@ -277,8 +277,6 @@ export const stories: Story[] = [
     metric: { value: "−60%", label: "manual effort" },
     pitch:
       "Agents that turn requirements into Azure DevOps plans and code, plus a PR reviewer whose every finding a second agent tries to disprove.",
-    needsReview: true,
-    reviewNote: "Stack: confirm the evals were written in Python.",
     stack: ["GitHub Copilot", "Azure DevOps MCP", "Python", "OpenTelemetry", "evals"],
     diagram: {
       kind: "flow",
